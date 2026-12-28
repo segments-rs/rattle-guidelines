@@ -33,6 +33,12 @@ Added after the first commit, on the same day:
 - The Protocol Buffers packages of segments-rs start with `rs.qed` since 27 December 2026, and the pages say so.
   The recipes that call the public server keep `segments.rs.v1.Status`, which it answers to until its next release.
 
+Changed on 28 December 2026:
+
+- `NUM-READABLE`: a test that compares a constant with its source is a check too, where the build can't compute one,
+  as for a key and the certificate that it came from. A line above the constant names the test, `// Checked by
+  FILE.rt`, and counts only if that test has the constant in an `assert!`. Keys were an exception until now.
+
 How far the examples were checked, with the image `dist.segments.rs/rattle:2026.12.25` and without Bazel, so as
 trials and not verdicts:
 

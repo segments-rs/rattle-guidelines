@@ -459,14 +459,16 @@ fn gap(a: u32, b: u32) -> Option<u32>
 
 Write a constant's value in the form in which its source gives it: text as text, an object identifier as
 `1.2.840.113549.1.1.11`, a date as a date. Where the code needs other bytes, a `const fn` makes them from that form
-when the crate is built. If that can't be done, the build compares the bytes with the written form. If that can't be
-done either, `// TODO: maybe` and the written form stand on the line above the bytes.
+when the crate is built. If that can't be done, the build compares the bytes with the written form, or a test
+compares them with their source. If that can't be done either, `// TODO: maybe` and the written form stand on the line
+above the bytes.
 
 Those are three ways, and the first that can be done is the one to take:
 
 1. Make the bytes from the written form, with a `const fn` that the compiler runs when it builds the crate.
-2. Keep the bytes, and have the build compare them with the written form: turn the form into bytes, or the bytes into
-   the form, or both.
+2. Keep the bytes, and have them compared. The build compares them with the written form: turn the form into bytes,
+   or the bytes into the form, or both. Where the build can't compute that, a test compares the bytes with the source
+   that they came from, and a line above the constant names the test.
 3. Keep the bytes, and write `// TODO: maybe` and the written form on the line above them. That line says that nobody
    has checked the value.
 
@@ -476,11 +478,17 @@ is nothing to disagree: the written form is the only place where the value stand
 stops the build at the line of the check. The third gives no assurance. It is honest about that, and a search counts
 how much of it is left, which is a measure of the code that somebody can work down.
 
+A test is the weaker form of the second way, since it says nothing until the tests run. It is for what the build can't
+compute. A key has no written form, but it has a source, the certificate that it was cut from: a test can read that
+certificate and try its signature with the key. The line that names the test is a claim, as every comment is, so it is
+held to the test: the test has to name the constant in an `assert!`, and a line that names no such test counts for
+nothing.
+
 The language has what the first two need. What the compiler computes for a constant is run when the crate is built,
 and a fault in that run, such as a failed `assert!`, is an error of the build. The `const fn` is proved like any other
 function, so it can't read outside its input. A crate whose constants take a byte string says `const_eval = True` in
-its rule. The example crate [`readable`](../examples/readable/src/lib.rt) has all three ways, and its `oid` is 42
-lines.
+its rule. The example crate [`readable`](../examples/readable/src/lib.rt) has the three ways, and its `oid` is 42
+lines. It has no constant that a test checks, since that takes a source that only a larger crate has.
 
 **Do**
 
@@ -497,6 +505,29 @@ const STAMPING_IS_CHECKED: () = assert!(same(STAMPING, &oid::<8>(b"1.3.6.1.5.5.7
 // 3. Nothing here turns a date into seconds, so nothing checks this number.
 // TODO: maybe 2026-12-27 00:00:00 UTC
 pub const WRITTEN_AFTER: u64 = 1_798_329_600;
+```
+
+The second way by a test, as the segments-rs crate `x509` pins an authority's key from its next release on. The key
+came from the authority's own certificate, which only the tests hold:
+
+```rattle
+/// The pinned root's key, 04 and its x and y.
+// Checked by tests_roots.rt: the key in the root's own certificate.
+pub const ROOT_KEY: &[u8; 97] = b"\
+    \x04\x1f\x4f\x33\x87\x33\x29\x8a\xa1\x84\xde\xcb\xc7\x21\x58\x41\x89\xea\x56\x9d\x2b\x4b\x85\xc6\x1d\
+    \x4c\x27\xbc\x7f\x26\x51\x72\x6f\xe2\x9f\xd6\xa3\xca\xcc\x45\x14\x46\x8b\xad\xef\x7e\x86\x8c\xec\xb1\
+    \x7e\x2f\xff\xa9\x71\x9d\x18\x84\x45\x04\x41\x55\x6e\x2b\xea\x26\x7f\xbb\x90\x01\xe3\x4b\x19\xba\xe4\
+    \x54\x96\x45\x09\xb1\xd5\x6c\x91\x44\xad\x84\x13\x8e\x9a\x8c\x0d\x80\x0c\x32\xf6\xe0\x27";
+```
+
+```rattle
+// tests_roots.rt. A root signs its own certificate, and only its own key finds that signature right.
+#[test]
+fn pins_the_key_of_the_roots_own_certificate()
+    panics_only_if { ⊤ }
+{
+    assert!(is_p384_root(ROOT_CERTIFICATE, ROOT_NAME, ROOT_KEY));
+}
 ```
 
 Text is the simplest case of the first way, since a byte string takes it as it is:
@@ -518,15 +549,19 @@ pub const SUMMARY: &[u8] = b"\x23\x23\x23\x20\x4e\x6f\x74\x20\x70\x72\x6f\x76\x6
 The comment in that example is wrong, by the way: after the tag and the length, the bytes are those of
 `1.2.804.2.1.1.1.1.2.2.1`.
 
-To count what is left of the third way:
+To count what is left of the third way, and to list the constants that a test answers for:
 
 ```sh
 grep -rn --include='*.rt' 'TODO: maybe' . | wc -l
+grep -rn --include='*.rt' '// Checked by ' .
 ```
 
+segments-rs counts with a script, which takes a `// Checked by` line only if the file that it names is a test beside
+the constant's file and has the constant in an `assert!`.
+
 **Exceptions.** A value whose source gives it in hexadecimal, such as a digest in a standard's test vectors, is in its
-written form already. Random bytes and keys have none. A constant that a script writes names the script, and the
-script holds the written form. A test's expected value may come from another program, as
+written form already. Random bytes have none. A key has none either, but it has a source, so a test checks it. A
+constant that a script writes names the script, and the script holds the written form. A test's expected value may come from another program, as
 [TEST-INDEPENDENT-VALUES](16-tests.md#test-independent-values) asks: that is the second way.
 
 **Sources.** Rattle reference [[2]](../SOURCES.md#ref-2); segments-rs practice [[8]](../SOURCES.md#ref-8). See also

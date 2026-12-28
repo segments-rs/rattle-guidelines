@@ -8148,7 +8148,7 @@
    "area": "NUM",
    "page": "guide/08-numbers.md",
    "link": "guide/08-numbers.md#num-readable",
-   "statement": "Write a constant's value in the form in which its source gives it: text as text, an object identifier as `1.2.840.113549.1.1.11`, a date as a date. Where the code needs other bytes, a `const fn` makes them from that form when the crate is built. If that can't be done, the build compares the bytes with the written form. If that can't be done either, `// TODO: maybe` and the written form stand on the line above the bytes.",
+   "statement": "Write a constant's value in the form in which its source gives it: text as text, an object identifier as `1.2.840.113549.1.1.11`, a date as a date. Where the code needs other bytes, a `const fn` makes them from that form when the crate is built. If that can't be done, the build compares the bytes with the written form, or a test compares them with their source. If that can't be done either, `// TODO: maybe` and the written form stand on the line above the bytes.",
    "sources": [
     {
      "ref": 2,
