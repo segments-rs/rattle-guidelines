@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! Constants that a person can read, and that the build checks: names for bare numbers, bytes that are made from
-//! their written form, bytes that are checked against it, and how to mark a value that nobody has checked.
+//! their written form, bytes that are checked against it in both directions, and how to mark a value that nothing
+//! checks yet.
 
 #![targets("x86_64-linux")]
 
@@ -18,7 +19,7 @@ pub const EXIT_USAGE: u8 = 2;
 
 /// The contents of a DER OBJECT IDENTIFIER (X.690, 8.19) from its dotted form, such as `1.2.840.113549.1.1.11`.
 /// It is for constants, so the compiler runs it: a text that isn't a dotted identifier, or one that doesn't come to
-/// `N` bytes, stops the build.
+/// `N` bytes, stops the build. So does a result that `reads_as_oid` doesn't read back as the same text.
 pub const fn oid<const N: usize>(dotted: &[u8]) -> [u8; N]
     panics_only_if { ⊤ }
 {
@@ -59,7 +60,65 @@ pub const fn oid<const N: usize>(dotted: &[u8]) -> [u8; N]
         }
     }
     assert!(at == N && index == 2);
+    assert!(reads_as_oid(&out, dotted));
     out
+}
+
+/// Whether these bytes, the contents of a DER OBJECT IDENTIFIER, read as this dotted form. It is the other
+/// direction of `oid`, and shares no code with it: it takes the numbers out of the bytes, and compares each with the
+/// number that the text has in its place. A text that isn't the one way to write the identifier doesn't pass.
+pub const fn reads_as_oid(contents: &[u8], dotted: &[u8]) -> bool {
+    // The place in the text.
+    let mut at: usize = 0;
+    let mut value: u64 = 0;
+    // Whether a number is under way, and whether the first one is still to come.
+    let mut inside = false;
+    let mut first = true;
+    for i in 0..contents.len() {
+        let b = contents[i];
+        // A number that starts with 0x80 isn't in its shortest form, and seven bytes are the most.
+        if (!inside && b == 0x80) || value >= 1 << 42 {
+            return false;
+        }
+        value = value * 128 + (b % 128) as u64;
+        inside = true;
+        if b < 0x80 {
+            // A number ends here. The first holds two, 40 X + Y, and X is one digit, at most 2.
+            if first {
+                let x: u8 = if value < 40 { 0 } else if value < 80 { 1 } else { 2 };
+                if at >= dotted.len() || dotted[at] != b'0' + x {
+                    return false;
+                }
+                at += 1;
+                value = value - 40 * (x as u64);
+                first = false;
+            }
+            if at >= dotted.len() || dotted[at] != b'.' {
+                return false;
+            }
+            at += 1;
+            // The number that the text has here: up to sixteen digits, and no 0 before another digit.
+            let mut written: u64 = 0;
+            let mut digits: usize = 0;
+            for k in 0..17usize {
+                if at < dotted.len() && dotted[at] != b'.' {
+                    let c = dotted[at];
+                    if c < b'0' || c > b'9' || k == 16 || (k == 1 && written == 0) || written >= 1 << 50 {
+                        return false;
+                    }
+                    written = written * 10 + (c - b'0') as u64;
+                    digits = 1;
+                    at += 1;
+                }
+            }
+            if digits == 0 || written != value {
+                return false;
+            }
+            value = 0;
+            inside = false;
+        }
+    }
+    !inside && !first && at == dotted.len()
 }
 
 /// Whether two byte strings are the same. `==` on slices isn't for constants, and this is.
@@ -80,17 +139,19 @@ pub const fn same(a: &[u8], b: &[u8]) -> bool {
 /// DSTU 7564, Kupyna-256.
 pub const KUPYNA256: [u8; 11] = oid(b"1.2.804.2.1.1.1.1.2.2.1");
 
-// Second choice: the bytes stay as they came, and the build compares them with the written form. It stops at the
-// line of the check if they differ.
+// Second choice: the bytes stay as they came, and the build compares them with the written form in both directions:
+// the form made into bytes, and the bytes read back as the form. It stops at the check if either differs.
 
 /// id-kp-timeStamping, as a capture of a certificate has it.
 pub const STAMPING: &[u8] = b"\x2b\x06\x01\x05\x05\x07\x03\x08";
-const STAMPING_IS_CHECKED: () = assert!(same(STAMPING, &oid::<8>(b"1.3.6.1.5.5.7.3.8")));
+const STAMPING_IS_CHECKED: () = assert!(
+    same(STAMPING, &oid::<8>(b"1.3.6.1.5.5.7.3.8")) && reads_as_oid(STAMPING, b"1.3.6.1.5.5.7.3.8")
+);
 
-// Third choice: nothing here turns a date into seconds, so nothing checks this number. The line says so, and says
-// what the number is meant to be.
+// Third choice: nothing here turns a date into seconds yet, so nothing checks this number. The line above it says
+// so, names the rule that it falls short of, and has the form that the number is meant to have.
 
-// TODO: maybe 2026-12-27 00:00:00 UTC
+// TODO(NUM-READABLE): maybe 2026-12-27 00:00:00 UTC
 pub const WRITTEN_AFTER: u64 = 1_798_329_600;
 
 // `oid` itself, against bytes that are known from elsewhere: sha256WithRSAEncryption, SHA-256 and Kupyna-256 as the
@@ -98,3 +159,13 @@ pub const WRITTEN_AFTER: u64 = 1_798_329_600;
 const KNOWN_RSA: () = assert!(same(&oid::<9>(b"1.2.840.113549.1.1.11"), b"\x2a\x86\x48\x86\xf7\x0d\x01\x01\x0b"));
 const KNOWN_SHA256: () = assert!(same(&oid::<9>(b"2.16.840.1.101.3.4.2.1"), b"\x60\x86\x48\x01\x65\x03\x04\x02\x01"));
 const KNOWN_KUPYNA: () = assert!(same(&KUPYNA256, b"\x2a\x86\x24\x02\x01\x01\x01\x01\x02\x02\x01"));
+
+// `reads_as_oid` itself, on the same bytes and on X.690's own example, 2.100.3 as 81 34 03 (8.19.5). It refuses
+// another text, a text with a 0 before a digit, bytes that are no DER, and a number that doesn't end.
+const READS_RSA: () = assert!(reads_as_oid(b"\x2a\x86\x48\x86\xf7\x0d\x01\x01\x0b", b"1.2.840.113549.1.1.11"));
+const READS_X690: () = assert!(reads_as_oid(b"\x81\x34\x03", b"2.100.3"));
+const READS_NO_OTHER: () = assert!(!reads_as_oid(b"\x2a\x86\x48\x86\xf7\x0d\x01\x01\x0b", b"1.2.840.113549.1.1.12"));
+const READS_NO_MORE: () = assert!(!reads_as_oid(b"\x81\x34\x03", b"2.100.3.1"));
+const READS_NO_FEWER: () = assert!(!reads_as_oid(b"\x81\x34\x03", b"2.100"));
+const READS_ONE_FORM: () = assert!(!reads_as_oid(b"\x2a\x02", b"1.2.02") && reads_as_oid(b"\x2a\x02", b"1.2.2"));
+const READS_ONLY_DER: () = assert!(!reads_as_oid(b"\x2a\x80\x01", b"1.2.1") && !reads_as_oid(b"\x2a\x86", b"1.2.6"));

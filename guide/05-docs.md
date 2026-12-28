@@ -578,7 +578,7 @@ also allow block comments.
 
 ```sh
 # Finds the marks and the block comments. Code that is commented out takes a reader.
-grep -rnE --include='*.rt' --include='*.antt' '^ *(//|--).*(TODO|FIXME)|^ */\*' . | grep -v 'TODO: maybe '
+grep -rnE --include='*.rt' --include='*.antt' '^ *(//|--).*(TODO|FIXME)|^ */\*' . | grep -v 'TODO(NUM-READABLE): maybe '
 ```
 
 **Don't**
@@ -588,9 +588,10 @@ grep -rnE --include='*.rt' --include='*.antt' '^ *(//|--).*(TODO|FIXME)|^ */\*' 
 // let key = shorten(key);
 ```
 
-**Exceptions.** One mark is asked for: `// TODO: maybe` and a value, above a constant that nothing has checked
-([NUM-READABLE](08-numbers.md#num-readable)). It isn't a note of work to do somewhere else. It says of this one line
-that it may be wrong, and it goes when the value is checked.
+**Exceptions.** One mark is asked for: `// TODO(NUM-READABLE): maybe` and a written form, above a constant that
+nothing checks yet ([NUM-READABLE](08-numbers.md#num-readable)). The name in brackets is the rule that the line falls
+short of. It isn't a note of work to do somewhere else. It says of this one line that it may be wrong, it has the value
+that the line is meant to have, and it goes when the build checks that.
 
 **Sources.** [Rust Style Guide, Comments](https://doc.rust-lang.org/nightly/style-guide/index.html#comments)
 [[9]](../SOURCES.md#ref-9); [Rust documentation, compiler developer guide:
