@@ -1,0 +1,60 @@
+<!-- SPDX-FileCopyrightText: 2026 Andrii Co. -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
+# Changes
+
+Editions are named by date. Each entry lists new and raised `must` rules first, since those can break a project that
+follows the guide, then other changes by rule name.
+
+## 2026.12.27-draft
+
+The first draft, written against Rattle at commit `3237c149` (segments.rs release 2026.12.26).
+
+- Part one, the language: 20 chapters, from principles to working method.
+- Part two, the segments-rs project's house rules: arguments, programs, Protocol Buffers, gRPC, crates, licenses,
+  changes, words. The pages on Protocol Buffers and gRPC start with recipes: how to get one thing done, with a
+  snippet from the real crates.
+- `CONFLICTS.md`: the questions on which the sources disagree, and the side taken on each.
+- `rules.json`, `RULES.md` and the agent skill, made from the pages by `tools/index.py`.
+- The text is under CC BY 4.0 and the code under Apache-2.0. Every rule cites its sources with numbered marks that
+  lead to `SOURCES.md`.
+
+How far the examples were checked, with the image `dist.segments.rs/rattle:2026.12.25` and without Bazel, so as
+trials and not verdicts:
+
+- The four crates under `examples/`: their proofs check, by `examples/check.sh`.
+- Code in the rules, counted by block or by group of blocks: about 180 passed the proof step inside small crates
+  when the chapters were first checked, about 20 passed the check of contracts only, about 90 are copied from
+  upstream's documents, and about 35 were seen to be refused as their rule says. The program on the page about
+  arguments proves against the real `args` and `files` crates, and its help text and the table of accepted forms
+  were compared with a run of it.
+- The rules that came in with the sources under CC BY: each Rattle example of theirs was run through the same steps
+  before the rule was written, and several rules say what the toolchain did (`CON-MUST-PANIC`, `CON-NEVER-RETURNS`,
+  `CON-TRAP-SIGNED-DIVISION`, `SEC-CORE-DUMPS`).
+- The pages on Protocol Buffers and gRPC: the Rattle code of the recipes passed the proof step against the real
+  crates, in one small crate for each page. The generator and `txtpb` were built without proofs and run on the
+  page's own `.proto` file, and their bytes equal those of `protoc` 36.2. The `grpcurl` outputs were captured from
+  the public server on 27 December 2026. Build files, `logios` commands, the browser's `fetch` and the `.proto`
+  sketches inside rules were only read.
+- About 85 examples of the first chapters were only compared with real source by reading, or not run at all: most
+  are `Don't` examples that are merely unwise, build files, shell commands, and examples of comment text.
+
+How the sources are cited:
+
+- 64 references in `SOURCES.md`. Every rule names what it rests on, and 326 rules link at least one source to the
+  exact section. 218 rules also name other guides that say the same thing, under "Also in".
+- Links were checked when they were written. Nothing rechecks them.
+
+Not yet done:
+
+- No example has a verdict from `bazel build`.
+- The crates that the fragments were checked in aren't kept, so nothing rechecks them when the language changes.
+- The two pages on Protocol Buffers and gRPC name crates and programs that aren't published yet, and say so with
+  the date. They have to be read again at each release.
+- Rules with the standing `decision` are this draft's proposals. The segments-rs code doesn't follow all of them yet.
+- The counts of segments-rs code come from pattern searches at one commit, and are close, not exact.
+
+## Withdrawn rules
+
+None. A rule that is withdrawn stays listed here with the edition, the reason and what replaces it, and its name is
+never used again.

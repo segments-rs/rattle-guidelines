@@ -1,0 +1,31 @@
+-- SPDX-FileCopyrightText: 2026 Andrii Co.
+-- SPDX-License-Identifier: Apache-2.0
+
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.traps.crate.needs use hashed-returns-goal, tally-returns-goal
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use
+    at_back, at_bound, at_front, at_set, at_set_other, at_set_same, at_take, drop_next, has_some,
+    swap_permutes, take_next
+from native.List use
+    elements, get_elem?, get_elem?-eq-get_or, get_elem?-eq-none, get_or, lengths, replicate, set
+from std.List use Perm, append-nil, append_assoc, map, reverse
+use std.List.Perm
+from std.Path use ap, subst, sym, ◌∙◌
+
+pub ruleset default_tactic = (auto, append-nil, append_assoc)
+
+-- Two numbers that collide exist, so the weak claim is proved without a look at the result.
+pub hashed-returns {𝓁} : hashed-returns-goal {𝓁}
+hashed-returns known = inr (0, 7, (λ same. absurd omega), refl)
+
+-- Any value of the type will do as the witness, also one that breaks the type's invariant.
+pub tally-returns {𝓁} : tally-returns-goal {𝓁}
+tally-returns known = (record { count = 7000 }, refl)

@@ -1,0 +1,34 @@
+// SPDX-FileCopyrightText: 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+//
+// From Rattle's guide, "Invariants and models" (https://github.com/anthropics/rattle,
+// rattle/docs/GUIDE.md).
+// Changed: the documentation.
+
+//! A number that is always even: a type with an invariant and a model.
+
+#![targets("x86_64-linux")]
+
+use std::marker::Model;
+
+/// An even number. Clauses see it as the number itself.
+#[derive(Drop)]
+pub struct Even {
+    n: u8,
+    ghost even: { n % 2 ≡ 0 },
+}
+
+impl Model for Even {
+    ghost Value = { ℕ };
+    ghost Even = { λ n. n };
+}
+
+impl Even {
+    /// Zero.
+    #[total]
+    pub fn new() -> Even
+        ensures { result ≡ 0 }
+    {
+        Even { n: 0 }
+    }
+}

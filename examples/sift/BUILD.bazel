@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Anthropic PBC
+# SPDX-License-Identifier: Apache-2.0
+
+# A filter and a search over a slice, each with a loop invariant: the example of the `rattle` skill.
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "sift",
+    deps = ["@rattle//library/std"],
+)

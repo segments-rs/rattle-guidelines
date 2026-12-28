@@ -1,0 +1,40 @@
+-- SPDX-FileCopyrightText: 2026 Andrii Co.
+-- SPDX-License-Identifier: Apache-2.0
+
+-- The definitions that the clauses of this crate name. See src/lib.rt: nothing here is to be
+-- copied.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use
+    at_back, at_bound, at_front, at_set, at_set_other, at_set_same, at_take, drop_next, has_some,
+    swap_permutes, take_next
+from native.List use
+    elements, get_elem?, get_elem?-eq-get_or, get_elem?-eq-none, get_or, lengths, replicate, set
+from std.List use Perm, append-nil, append_assoc, map, reverse
+use std.List.Perm
+from std.Path use ap, subst, sym, ◌∙◌
+
+-- What a claim about a hash should name: two inputs that differ and share a hash (here, a
+-- remainder).
+abbrev pub Collide : ℕ → ℕ → Type 0
+Collide a b = (a ≢ b) × (a % 7 ≡ b % 7)
+
+-- CON-TRAP-HASH: this says only that some two numbers collide, which is always true.
+abbrev pub Collision : Type 0
+Collision = (a : ℕ) × (b : ℕ) × (a ≢ b) × (a % 7 ≡ b % 7)
+
+abbrev pub size_of : List ℕ → Option ℕ
+size_of [] = None
+size_of (x ∷ _) = Some x
+
+-- CON-TRAP-SPACES: with spaces, a list of exactly one.
+abbrev pub IsOne : List ℕ → Type 0
+IsOne items = elim items [ [] ↦ ⊥ | x ∷ [] ↦ ⊤ | x ∷ y ∷ rest ↦ ⊥ ]
+
+-- Without spaces `x∷[]` is one name, which binds a variable: any list that isn't empty matches.
+abbrev pub IsOneDont : List ℕ → Type 0
+IsOneDont items = elim items [ [] ↦ ⊥ | x∷[] ↦ ⊤ ]

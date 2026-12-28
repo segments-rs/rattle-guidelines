@@ -1,0 +1,199 @@
+// SPDX-FileCopyrightText: 2026 Andrii Co.
+// SPDX-License-Identifier: Apache-2.0
+
+//! Contracts that say less than they seem: every function here has a body that is plainly wrong,
+//! and the build
+//! accepts each one.
+//!
+//! Each function is the `Don't` of a rule in the guide's chapter on contracts, named in its
+//! comment. The proofs of
+//! this crate check. That is the point: a proof shows that code meets its contract, and nothing
+//! shows that the
+//! contract says enough. Don't copy anything from this file.
+
+#![targets("x86_64-linux")]
+#![total]
+
+use std::cell::Cell;
+use std::io;
+
+#[derive(Drop)]
+pub enum Color {
+    Red,
+    Blue,
+}
+
+#[derive(Drop)]
+pub enum Speed {
+    Slow,
+    Fast(u32),
+}
+
+pub const LIMIT: u32 = 100;
+
+/// CON-PROMISE-RESULT: only a bound is promised, so an empty answer will do.
+pub fn small(items: &[u32], limit: u32) -> Vec<u32>
+    ensures { length result ≤ length items.now }
+{
+    Vec::new()
+}
+
+/// CON-TRAP-PATTERN: `LIMIT` in a pattern binds a new variable and matches any number, so 5 is
+/// accepted.
+pub fn pattern() -> Option<u32>
+    ensures { elim result [ Some LIMIT ↦ ⊤ | None ↦ ⊥ ] }
+{
+    Some(5)
+}
+
+/// CON-TRAP-VARIANT: behind a reference, `Color::Red` in a pattern matches any color.
+pub fn first_red(colors: &[Color]) -> Option<&Color>
+    ensures { elim result [ Some Color::Red ↦ ⊤ | None ↦ length colors.now ≡ 0 ] }
+{
+    if colors.len() == 0 { None } else { Some(&colors[0]) }
+}
+
+/// CON-TRAP-LITERAL: a literal with a suffix in a pattern is a name too, so 9 is accepted for
+/// `1u8`.
+pub fn literal() -> Option<u8>
+    ensures { elim result [ Some 1u8 ↦ ⊤ | None ↦ ⊥ ] }
+{
+    Some(9)
+}
+
+/// CON-TRAP-SPACES, done right: `specs.IsOne` has spaces round `∷`, and a list of one is all that
+/// meets it.
+pub fn one() -> Vec<u8>
+    ensures { specs.IsOne result }
+{
+    let mut v = Vec::new();
+    v.push(1);
+    v
+}
+
+/// CON-TRAP-SPACES: in `specs.IsOneDont`, `x∷[]` without spaces is one name, so a list of two is
+/// accepted.
+pub fn two() -> Vec<u8>
+    ensures { specs.IsOneDont result }
+{
+    let mut v = Vec::new();
+    v.push(1);
+    v.push(2);
+    v
+}
+
+/// CON-TRAP-MINUS: `size - used` stops at 0 in a clause, so nothing says that `used` was too large.
+pub fn left(size: u32, used: u32) -> Option<u32>
+    ensures { result ≡ Some (size - used) }
+{
+    if used < size { Some(size - used) } else { Some(0) }
+}
+
+/// CON-TRAP-HASH: `specs.Collision` only says that some two inputs collide, which is always true.
+pub fn hashed(file: u32) -> u32
+    ensures { result ≡ file ⊎ specs.Collision }
+{
+    12345
+}
+
+/// CON-TRAP-VACUOUS: `speed < 0` never holds for a `u32`, so the clause promises nothing.
+pub fn judge(speed: u32) -> Speed
+    ensures slow { speed < 0 → result ≡ types.Slow }
+{
+    Speed::Fast(1)
+}
+
+/// CON-TRAP-NEW-BEFORE: a `requires` that speaks of `.new` asks nothing that a caller can check.
+pub fn raise(x: &mut u8)
+    requires { ( x ).new ≡ x.old }
+    ensures { x.new ≡ x.old + 1 }
+{
+    *x = x.wrapping_add(1);
+}
+
+#[derive(Drop)]
+pub struct Tally {
+    count: u32,
+    ghost bounded: { count ≤ 100 },
+}
+
+/// CON-TRAP-TYPE-VALUES: a value that a clause merely names by its type needn't meet the type's
+/// invariant.
+pub fn tally(t: &Tally) -> u32
+    ensures { (it : types.Tally) × (result ≡ it.count) }
+{
+    7000
+}
+
+/// CON-TRAP-ELIM-NAMES: the inner `n` hides the outer one, and `n ≡ n` holds for any result.
+pub fn sized(text: &[u8]) -> Option<u8>
+    ensures {
+        elim result [
+          | Some n ↦ elim (specs.size_of text.now) [ Some n ↦ n ≡ n | None ↦ ⊥ ]
+          | None ↦ specs.size_of text.now ≡ None
+        ]
+    }
+{
+    if text.len() == 0 { None } else { Some(9) }
+}
+
+mod window {
+    pub const LIMIT: u32 = 10;
+
+    /// CON-TRAP-NAMES: `types.LIMIT` is the crate root's constant, 100, and not this module's 10.
+    pub fn width() -> u32
+        ensures { result ≡ types.LIMIT }
+    {
+        100
+    }
+}
+
+/// CON-TRAP-CELL: a clause sees no difference between two cells.
+pub fn other_cell(a: Cell<u8>, b: Cell<u8>) -> Cell<u8>
+    ensures { result ≡ a }
+{
+    b
+}
+
+#[partial]
+/// CON-TRAP-IO-ALONE: `ensures io` without a rule over the log says nothing of how often it wrote.
+pub fn say_once() -> u8
+    ensures io { result ≡ 1 }
+{
+    let _ = io::write(1, b"one\n");
+    let _ = io::write(1, b"two\n");
+    1
+}
+
+/// CON-TRAP-SPEC-MARK: a `spec` that says `partial` takes the crate's `#![total]` away, so it may
+/// loop forever.
+pub fn double(n: u8) -> u8
+    requires { n < 128 }
+    ensures { result ≡ n * 2 }
+    spec { λ run. partial (λ _ _. any_effects) requires run ensures }
+{
+    loop {}
+}
+
+#[derive(Drop)]
+pub struct Pile {
+    len: usize,
+}
+
+impl Pile {
+    /// CON-MODEL: the clause speaks of a field and of nothing else, so any byte is a fine answer.
+    pub fn pop(&mut self) -> u8
+        requires { 0 < self.old.len }
+        ensures { self.new.len + 1 ≡ self.old.len }
+    {
+        self.len -= 1;
+        0
+    }
+}
+
+/// CON-ALL-OUTCOMES: nothing is promised of `None`, so always refusing is accepted.
+pub fn write(secret: &[u8; 32], out: &mut [u8]) -> Option<usize>
+    ensures { elim result [ Some n ↦ n ≤ length out.new | None ↦ ⊤ ] }
+{
+    None
+}

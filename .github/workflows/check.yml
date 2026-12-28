@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Andrii Co.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Checks the form of every rule and every link, and that rules.json, RULES.md and the skill's list are in step
+# with the pages.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the rules and the lists made from them
+        run: python3 tools/index.py --check

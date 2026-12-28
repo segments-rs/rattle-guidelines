@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Andrii Co.
+# SPDX-License-Identifier: Apache-2.0
+
+# A number that is always even: the type with an invariant and a model of Rattle's guide.
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "even",
+    deps = ["@rattle//library/std"],
+)

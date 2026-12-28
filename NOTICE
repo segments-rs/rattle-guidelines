@@ -1,0 +1,172 @@
+Rattle guidelines
+Copyright 2026 Andrii Co.
+
+The text of this guide is licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0), in the file LICENSE. Its code is licensed under the Apache License, Version 2.0, in the
+file LICENSE-CODE: the examples inside the pages, the crates under examples/, and the tools.
+
+To credit the guide: "Rattle guidelines", by the segments-rs project,
+https://github.com/segments-rs/rattle-guidelines, CC BY 4.0, and whether you changed it.
+
+Rattle and AnTT are Anthropic's. This guide is the work of the segments-rs project. Anthropic hasn't
+reviewed it and doesn't endorse it. Nor has any other author or publisher named below.
+
+------------------------------------------------------------------------------------------------------
+
+1. Rattle's own documents
+
+Examples marked as upstream's, and the rules that state what the language requires, are taken or
+adapted from the documentation, agent skills and tests of Rattle and AnTT
+(https://github.com/anthropics/rattle, commit 3237c149), under the Apache License 2.0:
+
+  Rattle
+  Copyright 2026 Anthropic PBC
+  This product includes software developed at Anthropic PBC.
+
+We shortened and rearranged what we took and added our own text, so mistakes are ours. What is taken
+stays under the Apache License 2.0, whose text is in LICENSE-CODE.
+
+------------------------------------------------------------------------------------------------------
+
+2. Other people's guides
+
+The rules were written in our own words after reading the works below. Each rule names the ones it
+rests on, with a numbered mark that leads to SOURCES.md, which gives every work's address, license
+and credit. No text of theirs is reproduced beyond titles, identifiers and names of options.
+
+Under Creative Commons Attribution licenses. Each was reworded, and none of the authors has reviewed
+or endorsed this guide:
+
+  SEI CERT Coding Standards                 (c) 2026 Carnegie Mellon University. CC BY 4.0.
+                                            https://cmu-sei.github.io/secure-coding-standards/
+                                            CERT is a registered mark of Carnegie Mellon University.
+  ANSI/ISO C Specification Language (ACSL), Version 1.25
+                                            by Patrick Baudin, Pascal Cuoq, Jean-Christophe Filliâtre,
+                                            Claude Marché, Benjamin Monate, Yannick Moy and Virgile
+                                            Prevosto. © 2009-2026 CEA-List, Inria. CC BY 4.0.
+                                            https://github.com/acsl-language/acsl
+  Comprehensive Rust                        Google LLC. CC BY 4.0.
+                                            https://google.github.io/comprehensive-rust/
+  Fuchsia documentation: the pages on Rust, the Rust rubric, "Command line interface (CLI) tools
+  guidelines" and "CLI tool help requirements"
+                                            The Fuchsia Authors. CC BY 4.0. https://fuchsia.dev/
+  Google API Improvement Proposals          Google. CC BY 4.0. https://google.aip.dev/
+  Google developer documentation style guide, and the course "Writing Helpful Error Messages"
+                                            Google. CC BY 4.0. https://developers.google.com/style
+  gRPC, the guides of grpc.io               Copyright 2015-present gRPC Authors. CC BY 4.0.
+                                            https://grpc.io/docs/guides/
+  Effective Go, and Go Code Review Comments The Go Authors. CC BY 4.0. https://go.dev/doc/effective_go
+  Effective Dart                            Copyright 2012, the Dart project authors. CC BY 4.0.
+                                            https://dart.dev/effective-dart
+  Google style guides for C++, Python, Shell, Go and Rust
+                                            Google and contributors. CC BY 3.0.
+                                            https://google.github.io/styleguide/
+  The Ruby Style Guide                      Bozhidar Batsov, the RuboCop HQ editors and contributors.
+                                            CC BY 3.0. https://rubystyle.guide/
+  PSR-1: Basic Coding Standard, and PSR-12: Extended Coding Style Guide
+                                            PHP Framework Interoperability Group and its contributors.
+                                            CC BY 3.0. https://www.php-fig.org/psr/
+
+  For Google's works above: portions of this guide are modifications based on work created and
+  shared by Google and used according to terms described in the Creative Commons 4.0 Attribution
+  License.
+
+  CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+  CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+
+Under the Etalab Open Licence 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence/):
+
+  Secure Rust Guidelines                    ANSSI, as updated on 18 May 2026.
+                                            https://anssi-fr.github.io/rust-guide/
+
+Under the Python Software Foundation License Version 2 (https://docs.python.org/3/license.html):
+
+  The documentation of argparse             Copyright © 2001 Python Software Foundation; All Rights
+                                            Reserved. Only what the parser does is taken, in our words.
+
+Under the MIT License or the Apache License 2.0, at your option:
+
+  The Rust Style Guide, the Rust API Guidelines, Clippy, the Cargo Book, the Rust Reference, The Rust
+  Programming Language, the rustdoc book and the Rust compiler's and library's developer guides
+    Copyright (c) The Rust Project Contributors
+    Copyright (c) 2017 The Rust Project Developers (API Guidelines)
+    Copyright (c) 2010 The Rust Project Developers (Reference, Book)
+  clap                          Copyright (c) Individual contributors
+  Wuffs                         Copyright 2023 The Wuffs Authors
+  Arti                          Copyright 2019-2025, The Tor Project, Inc.
+  RustCrypto utilities          Copyright (c) 2018-2026 The RustCrypto Project Developers
+  Kani                          Copyright Kani Contributors
+  verify-rust-std               its contributors
+
+Under the MIT License:
+
+  Pragmatic Rust Guidelines     Copyright (c) Microsoft Corporation.
+  Dafny's documentation         Copyright (c) 2022 Dafny; Copyright (c) Microsoft Corporation
+  The Verus guide               Copyright (c) 2021 The Verus Contributors
+  VeriFast's documentation      Copyright (c) 2008-2016 Katholieke Universiteit Leuven
+  Agda standard library         Copyright (c) 2007-2026 Nils Anders Danielsson, Ulf Norell,
+                                Shin-Cheng Mu and the other authors named in its license file
+  agda/cubical                  Copyright (c) 2018 github.com/agda/cubical contributors
+  agda-unimath                  Copyright (c) 2022 Egbert Maarten Rijke
+  Mathlib's contribution pages  Copyright (c) 2019 Lean prover Community
+  Command Line Applications in Rust
+                                Copyright (c) 2018 rust-lang-nursery
+  docopt                        Copyright (c) 2012 Vladimir Keleshev
+
+Under the MIT No Attribution License:
+
+  Kani Verifier Blog            Copyright Amazon.com, Inc. or its affiliates.
+
+Under the Apache License 2.0:
+
+  TigerStyle                    the TigerBeetle authors
+  BoringSSL's style notes       the BoringSSL authors;
+                                Copyright 1995-2016 The OpenSSL Project Authors
+  s2n-tls development guide     Copyright 2014-2015 Amazon.com, Inc. or its affiliates
+  Proof-Oriented Programming in F*
+                                its authors
+  Aeneas' documentation         its authors
+  Mathlib's linters             the Mathlib contributors
+  Lean's style guides and reference manual
+                                the Lean authors; Copyright (c) 2025 Lean FRO LLC
+  Swift API Design Guidelines   Copyright Apple Inc. and the Swift project authors
+  Cobra                         Copyright 2013-2023 The Cobra Authors
+  kubectl conventions           The Kubernetes Authors
+  gRPC's protocol documents     Copyright 2014 gRPC authors.
+  gRPC's design proposals (gRFCs)
+                                the gRPC authors
+  google.rpc (the error model's files)
+                                Copyright Google LLC
+  Buf (names and purposes of its rules, from its source)
+                                Copyright 2020-2026 Buf Technologies, Inc.
+
+Under the BSD 3-Clause License:
+
+  Isabelle's implementation manual, and the Archive of Formal Proofs' submission page
+                                Copyright (c) 1986-2026, University of Cambridge, Technische
+                                Universitaet Muenchen, and contributors
+  Go's flag package             Copyright 2009 The Go Authors.
+  pflag                         Copyright (c) 2012 Alex Ogier; Copyright (c) 2012 The Go Authors
+  Click                         Copyright 2014 Pallets
+  Protocol Buffers' documentation, design notes and conformance tests
+                                Copyright 2021 Google Inc.; Copyright 2008 Google Inc.
+
+Under BSD and ISC licenses, by file:
+
+  Manual pages of OpenBSD and FreeBSD
+                                The Regents of the University of California; The FreeBSD Project;
+                                and the authors named in each page
+
+In the public domain:
+
+  PEP 8, whose way of citing (a small numbered mark and a list of references) this guide follows.
+
+------------------------------------------------------------------------------------------------------
+
+3. The segments-rs crates
+
+The pages under segments/ show the shapes of public types and functions of crates that segments-rs
+publishes at https://segments.rs (args, files and others), and short pieces of programs written in
+their manner. Those crates are Copyright 2026 Andrii Co. under the PolyForm Small Business License
+1.0.0. What these pages quote of them is offered, like the guide's other code, under the Apache
+License 2.0. The crates themselves stay under their own license.

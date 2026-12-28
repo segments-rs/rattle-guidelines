@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Andrii Co.
+# SPDX-License-Identifier: Apache-2.0
+
+# Counting the readings above a limit: the loop of Rattle's reference, with its invariant.
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "spikes",
+    deps = ["@rattle//library/std"],
+)

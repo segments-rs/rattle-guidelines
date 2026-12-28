@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+//
+// From Rattle's reference, "A loop" (https://github.com/anthropics/rattle,
+// rattle/docs/REFERENCE.md). Changed: the
+// function is `pub`, and has its documentation.
+
+//! Counting the readings above a limit: a loop over items, with its invariant.
+
+#![targets("x86_64-linux")]
+
+/// The number of readings that are above the limit.
+#[total]
+pub fn count_above(readings: &[u32], limit: u32) -> usize
+    ensures { result ≡ specs.above limit readings.now }
+{
+    let mut count = 0;
+    for &x in readings {
+        if x > limit {
+            count += 1;
+        }
+    }
+    count
+}

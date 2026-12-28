@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Andrii Co.
+# SPDX-License-Identifier: Apache-2.0
+
+# Contracts that say less than they seem: wrong bodies that the build accepts. Not to be copied.
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "traps",
+    deps = ["@rattle//library/std"],
+)

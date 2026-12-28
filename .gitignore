@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Andrii Co.
+# SPDX-License-Identifier: Apache-2.0
+.DS_Store
+__pycache__/
+/bazel-*
+/examples/bazel-*
