@@ -17,7 +17,7 @@ The counts are from a survey of the project's repository on 27 December 2026.
 ## Getting it done
 
 The snippets in Rattle are from one small crate, or from the crates' own examples. That crate passed the toolchain's
-proof check against the real crates, but it wasn't run. The method that they call, `segments.rs.v1.Status/Get`, is a
+proof check against the real crates, but it wasn't run. The method that they call is the status service's `Get`, a
 real one on https://segments.rs:
 
 ```proto
@@ -25,6 +25,11 @@ service Status {
   rpc Get(StatusRequest) returns (StatusResponse);
 }
 ```
+
+The public server answers to it as `segments.rs.v1.Status/Get`, and the commands and their output below are as it
+answers. In the repository the service is `rs.qed.status.v1.Status` since 27 December 2026
+([SEG-PB-API-NAME](protobuf.md#seg-pb-api-name)), and the public server takes that name with its next release. The
+recipes change with it.
 
 #### Call a method from the command line
 
@@ -504,8 +509,9 @@ service, a method's name, its two types and whether it streams never change, and
 that is already sent. For anything else, make a new package, such as `shop.v2`, and serve both for a time.
 
 **Why.** The package and both names are the path of the call, so a renamed method is UNIMPLEMENTED for every client
-that is out there. A new field that a client doesn't send must leave all as it was. The status service was renamed
-once, from `rattle.web.v1.Status`, and calls to the old name fail since then. What may change inside a message is in
+that is out there. A new field that a client doesn't send must leave all as it was. The status service has been renamed
+twice, from `rattle.web.v1.Status` to `segments.rs.v1.Status` and then to `rs.qed.status.v1.Status`, and each time
+the calls to the old name fail from the release that has the new one. What may change inside a message is in
 [Protocol Buffers](protobuf.md).
 
 **Do**
@@ -1244,12 +1250,12 @@ reflection](https://github.com/grpc/grpc/blob/master/doc/server-reflection.md#me
 [[58]](../SOURCES.md#ref-58).
 
 <a id="seg-grpc-status-service"></a>
-### SEG-GRPC-STATUS-SERVICE: Say only true and harmless things in `segments.rs.v1.Status`
+### SEG-GRPC-STATUS-SERVICE: Say only true and harmless things in `rs.qed.status.v1.Status`
 
 **should** · check: review · standing: decision
 
-`segments.rs.v1.Status/Get` says what the server is, how long the host has run, how this connection stands, and which
-services there are. Each field is read from the program's state when the call comes, and none is a fixed text that can
+`rs.qed.status.v1.Status/Get` says what the server is, how long the host has run, how this connection stands, and
+which services there are. Each field is read from the program's state when the call comes, and none is a fixed text that can
 stop being true. It says nothing of other connections.
 
 **Why.** Health says yes or no, and this says what one is talking to, which is the first question when something is

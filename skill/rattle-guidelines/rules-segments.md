@@ -125,7 +125,7 @@ exceptions, is on that page under its name.
 + SEG-GRPC-COMPRESSION: Send messages as they are
 ! SEG-GRPC-HEALTH: Answer the health check for every service, and for the server
 + SEG-GRPC-REFLECTION: Serve reflection, and show only what strangers may know
-+ SEG-GRPC-STATUS-SERVICE: Say only true and harmless things in `segments.rs.v1.Status`
++ SEG-GRPC-STATUS-SERVICE: Say only true and harmless things in `rs.qed.status.v1.Status`
 + SEG-GRPC-SHUTDOWN: Take no new calls, let the running ones end, then close
 ! SEG-GRPC-TLS: Call over TLS
 + SEG-GRPC-ONE-CONNECTION: Use one connection for many calls

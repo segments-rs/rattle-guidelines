@@ -30,6 +30,8 @@ Added after the first commit, on the same day:
 - `NAME-NUMBERS` (should, for everyone): give a number that stands for something a name.
 - `SEG-CLI-NAMED-NUMBERS` (should, for segments-rs): `STDOUT`, `STDERR`, `EXIT_SUCCESS`, `EXIT_FAILURE`, `EXIT_USAGE`.
 - The examples no longer write bare descriptors, statuses and defaults.
+- The Protocol Buffers packages of segments-rs start with `rs.qed` since 27 December 2026, and the pages say so.
+  The recipes that call the public server keep `segments.rs.v1.Status`, which it answers to until its next release.
 
 How far the examples were checked, with the image `dist.segments.rs/rattle:2026.12.25` and without Bazel, so as
 trials and not verdicts:

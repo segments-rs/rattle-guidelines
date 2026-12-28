@@ -1417,7 +1417,7 @@ message WordcountArgs {
   bytes file = 2;
   uint64 qed_version = 42041;
   string qed_message = 42042;
-  repeated segments.rs.cli.v1.RpcStatus qed_status = 42043;
+  repeated rs.qed.cli.v1.RpcStatus qed_status = 42043;
 }
 ```
 

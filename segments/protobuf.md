@@ -424,8 +424,8 @@ without a version, such as `hello`. That is fine for a page to read, not for a m
 **Do**
 
 ```proto
-// proto/segments/rs/regex/v1/regex.proto
-package segments.rs.regex.v1;
+// proto/rs/qed/regex/v1/regex.proto
+package rs.qed.regex.v1;
 ```
 
 **Don't**
@@ -460,7 +460,8 @@ reached at, and it is no part of a package.
 
 Of the project's seven packages of its own, five had all three parts on 27 December 2026. `segments.rs.v1`, of the
 status service, had no API, and `rexec.v1` had no owner. The owner decided that day that all of them start with
-`rs.qed`, and that the status service's package is `rs.qed.status.v1`. `rs.qed` is a domain name written backwards.
+`rs.qed`, and that the status service's package is `rs.qed.status.v1`, and the files were renamed the same day.
+The public server takes the new names with its next release. `rs.qed` is a domain name written backwards.
 Protobuf's style guide keeps that form for `java_package`, and starts a package with the project's name as a plain
 word.
 
@@ -509,13 +510,13 @@ in its name, only to keep two crates apart.
 **Do**
 
 ```text
-proto/segments/rs/v1/status.proto     status_pb
+proto/rs/qed/status/v1/status.proto   status_pb
 ```
 
 **Don't**
 
 ```text
-proto/segments/rs/v1/v1.proto         v1_pb
+proto/rs/qed/status/v1/v1.proto       v1_pb
 ```
 
 **Sources.** segments-rs practice [[8]](../SOURCES.md#ref-8); [Protocol Buffers, File
@@ -569,7 +570,7 @@ for a service with its messages. Here 10 of the 13 files hold several messages t
 **Do**
 
 ```proto
-import "segments/rs/cli/v1/rpc_status.proto";
+import "rs/qed/cli/v1/rpc_status.proto";
 ```
 
 **Exceptions.** A copy of another project's file keeps that project's package and is changed in nothing. A new major
@@ -1063,7 +1064,7 @@ crate.
 **Do**
 
 ```sh
-tools/protoc/generate.sh gen proto segments/rs/v1/status.proto
+tools/protoc/generate.sh gen proto rs/qed/status/v1/status.proto
 ```
 
 **Sources.** segments-rs practice [[8]](../SOURCES.md#ref-8). See also
