@@ -178,6 +178,9 @@ pub fn made(name: &str, port: u32, hosts: &[&str]) -> Result<Vec<u8>, Refusal> {
 use protobuf::Refusal;
 use till_pb::{Till, TillView};
 
+/// The port of a till that names none, as `till.proto` says.
+const DEFAULT_PORT: u32 = 8080;
+
 /// The till, to keep. It may take up to 64 KiB of the heap.
 pub fn kept(message: &[u8]) -> Result<Till, &'static str> {
     let mut budget = 1 << 16;
@@ -193,7 +196,7 @@ pub fn glance(message: &[u8]) -> Result<(u32, usize), Refusal> {
     let port = match till.port {
         Some(port) => port,
         // Not given.
-        None => 8080,
+        None => DEFAULT_PORT,
     };
     Ok((port, till.hosts().count()))
 }
@@ -288,7 +291,7 @@ use protobuf::{Next, Reader};
 /// The port alone, read by hand.
 pub fn port(message: &[u8]) -> Option<u32> {
     let mut reader = Reader::new(message, 0, message.len())?;
-    let mut port = 8080;
+    let mut port = DEFAULT_PORT;
     // Each field takes a byte or more, and then the end comes.
     for _ in 0..message.len() + 1 {
         match reader.next(message) {

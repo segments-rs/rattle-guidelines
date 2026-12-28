@@ -33,7 +33,7 @@ fn main() -> u8
     always io { ⊤ }
     spec { λ run. limited_to (λ _. specs.allowed) this-clauses run }
 {
-    0
+    EXIT_SUCCESS
 }
 ```
 
@@ -181,7 +181,7 @@ script here may rely on all three, since telling a "no" from a failure to ask is
 ```rattle
 let Ok(file) = read_input(path) else {
     complain(b"can't read ", path);
-    return 1;
+    return EXIT_FAILURE;
 };
 ```
 
@@ -278,8 +278,8 @@ of the 33 programs do it. The Rust CLI book and kubectl's conventions ask for th
 
 ```rattle
 // If standard error can't be written, there is nobody left to tell.
-let _ = write_all(2, b"wordcount: note: the file is empty\n");
-if write_all(1, &line.bytes) { 0 } else { 1 }
+let _ = write_all(STDERR, b"wordcount: note: the file is empty\n");
+if write_all(STDOUT, &line.bytes) { EXIT_SUCCESS } else { EXIT_FAILURE }
 ```
 
 **Exceptions.** Programs that stand in for a known tool: see [SEG-CLI-LOOKALIKES](#seg-cli-lookalikes).
@@ -450,8 +450,8 @@ line first and the error after it. Here the error comes first, since it is the l
 ```rattle
 let n = args::explain(&COMMAND, problem, &mut text);
 // If standard error can't be written, there is nobody left to tell.
-let _ = write_all(2, &text[..n]);
-return 2;
+let _ = write_all(STDERR, &text[..n]);
+return EXIT_USAGE;
 ```
 
 For `wordcount --lest 4 notes.txt` that writes:
@@ -496,14 +496,14 @@ line.add(b"wordcount: can't read ");
 line.visible(path);
 line.add(b"\n");
 // If standard error can't be written, there is nobody left to tell.
-let _ = write_all(2, &line.bytes);
+let _ = write_all(STDERR, &line.bytes);
 ```
 
 **Don't**
 
 ```rattle
 // Accepted by the build. The terminal obeys whatever is in the path.
-let _ = write_all(2, path);
+let _ = write_all(STDERR, path);
 ```
 
 **Exceptions.** A document that the user asked for goes to standard output byte for byte. `args::explain` quotes
@@ -537,9 +537,9 @@ json.begin_object();
 json.key("words");
 json.unsigned(count);
 json.end_object();
-let Ok(mut out) = json.finish() else { return 1 };
-if out.try_push(b'\n').is_err() || !write_all(1, &out) {
-    return 1;
+let Ok(mut out) = json.finish() else { return EXIT_FAILURE };
+if out.try_push(b'\n').is_err() || !write_all(STDOUT, &out) {
+    return EXIT_FAILURE;
 }
 ```
 
@@ -684,7 +684,7 @@ line.add(b"wordcount: can't read ");
 line.visible(path);
 line.add(b"\n");
 // If standard error can't be written, there is nobody left to tell.
-let _ = write_all(2, &line.bytes);
+let _ = write_all(STDERR, &line.bytes);
 ```
 
 **Sources.** [Fuchsia CLI guidelines, Logging](https://fuchsia.dev/fuchsia-src/development/api/cli#logging)
@@ -705,14 +705,14 @@ failure. A complaint that can't be written can't be reported anywhere either.
 **Do**
 
 ```rattle
-if line.is_whole && write_all(1, &line.bytes) { 0 } else { 1 }
+if line.is_whole && write_all(STDOUT, &line.bytes) { EXIT_SUCCESS } else { EXIT_FAILURE }
 ```
 
 **Don't**
 
 ```rattle
 // Accepted by the build. The program says that all went well after losing its output.
-let _ = write_all(1, &line.bytes);
+let _ = write_all(STDOUT, &line.bytes);
 0
 ```
 
@@ -790,14 +790,14 @@ disk, and its lock keeps a second run out.
 
 ```rattle
 match files::write_new(path, &bytes) {
-    Ok(()) => 0,
+    Ok(()) => EXIT_SUCCESS,
     Err(NotWritten::IsThere) => {
         complain(b"there is a file of this name already, and it stays as it is: ", path);
-        1
+        EXIT_FAILURE
     }
     Err(_) => {
         complain(b"can't write ", path);
-        1
+        EXIT_FAILURE
     }
 }
 ```
@@ -883,16 +883,16 @@ In `main`:
 
 ```rattle
 match greeting::reply(given) {
-    Reply::Line(text) => if write_all(1, &text) { 0 } else { 1 },
+    Reply::Line(text) => if write_all(STDOUT, &text) { EXIT_SUCCESS } else { EXIT_FAILURE },
     Reply::Help(text) => {
         // Help that can't be written has nobody to tell.
-        let _ = write_all(1, &text);
-        0
+        let _ = write_all(STDOUT, &text);
+        EXIT_SUCCESS
     }
     Reply::Problem(text) => {
         // If standard error can't be written, there is nobody left to tell.
-        let _ = write_all(2, &text);
-        2
+        let _ = write_all(STDERR, &text);
+        EXIT_USAGE
     }
 }
 ```

@@ -42,12 +42,11 @@ rattle_binary(
 //! `wordcount`: says how many words a file has.
 //!
 //! It exits with 0 if all went well, 1 if the file can't be read or the answer can't be written,
-//! and 2 if the command
-//! line is wrong.
+//! and 2 if the command line is wrong.
 //!
 //! `main` carries a whole-program allowlist (`specs.allowed`): open and read files and standard
-//! input, write to
-//! descriptors, close what it opened, and grow the heap. It never panics, whatever is in the file.
+//! input, write to descriptors, close what it opened, and grow the heap. It never panics, whatever
+//! is in the file.
 
 #![targets("x86_64-linux")]
 #![never_panics]
@@ -55,6 +54,18 @@ rattle_binary(
 use args::{Check, Command, NoCustom, Opt, Positional, Problem, Takes};
 use files::{read_input, write_all};
 use text::Text;
+
+/// The descriptors that the program starts with.
+const STDOUT: u32 = 1;
+const STDERR: u32 = 2;
+
+/// What `main` returns: it did what was asked, something failed, or the command line is wrong.
+const EXIT_SUCCESS: u8 = 0;
+const EXIT_FAILURE: u8 = 1;
+const EXIT_USAGE: u8 = 2;
+
+/// The fewest bytes of a word that counts, if `--least` gives no other number.
+const SHORTEST_WORD: u64 = 1;
 
 const HELP: usize = 0;
 const LEAST: usize = 1;
@@ -89,7 +100,7 @@ fn complain(what: &[u8], about: &[u8])
     line.visible(about);
     line.add(b"\n");
     // If standard error can't be written, there is nobody left to tell.
-    let _ = write_all(2, &line.bytes);
+    let _ = write_all(STDERR, &line.bytes);
 }
 
 /// How many words of at least `least` bytes the text has.
@@ -123,46 +134,46 @@ fn main() -> u8
         if count >= args::ARGS_MOST {
             let n = args::explain(&COMMAND, Problem::TooMany, &mut text);
             // If standard error can't be written, there is nobody left to tell.
-            let _ = write_all(2, &text[..n]);
-            return 2;
+            let _ = write_all(STDERR, &text[..n]);
+            return EXIT_USAGE;
         }
         list[count] = a;
         count += 1;
     }
-    let Some(given) = list.get(..count) else { return 2 };
+    let Some(given) = list.get(..count) else { return EXIT_USAGE };
     let m = match args::parse(&COMMAND, given, &NoCustom) {
         Ok(m) => m,
         Err(problem) => {
             let n = args::explain(&COMMAND, problem, &mut text);
             // If standard error can't be written, there is nobody left to tell.
-            let _ = write_all(2, &text[..n]);
-            return 2;
+            let _ = write_all(STDERR, &text[..n]);
+            return EXIT_USAGE;
         }
     };
     if m.has(HELP) {
         let n = args::help(&COMMAND, &mut text);
         // Help that can't be written is nobody's loss.
-        let _ = write_all(1, &text[..n]);
-        return 0;
+        let _ = write_all(STDOUT, &text[..n]);
+        return EXIT_SUCCESS;
     }
     // `parse` has tested both, but its contract doesn't say so.
-    let Some(path) = m.positional(FILE) else { return 2 };
+    let Some(path) = m.positional(FILE) else { return EXIT_USAGE };
     let least = match m.value(LEAST) {
         Some(digits) => match args::number(digits) {
             Some(n) => n,
-            None => return 2,
+            None => return EXIT_USAGE,
         },
-        None => 1,
+        None => SHORTEST_WORD,
     };
 
     let Ok(file) = read_input(path) else {
         complain(b"can't read ", path);
-        return 1;
+        return EXIT_FAILURE;
     };
     let mut line = Text::new();
     line.number(words(&file, least));
     line.add(b"\n");
-    if line.is_whole && write_all(1, &line.bytes) { 0 } else { 1 }
+    if line.is_whole && write_all(STDOUT, &line.bytes) { EXIT_SUCCESS } else { EXIT_FAILURE }
 }
 ```
 
@@ -268,8 +279,8 @@ let m = match args::parse(&COMMAND, given, &NoCustom) {
     Err(problem) => {
         let n = args::explain(&COMMAND, problem, &mut text);
         // If standard error can't be written, there is nobody left to tell.
-        let _ = write_all(2, &text[..n]);
-        return 2;
+        let _ = write_all(STDERR, &text[..n]);
+        return EXIT_USAGE;
     }
 };
 ```
@@ -352,14 +363,14 @@ const LEAST: usize = 1;
 
 const FILE: usize = 0;
 
-let Some(path) = m.positional(FILE) else { return 2 };
+let Some(path) = m.positional(FILE) else { return EXIT_USAGE };
 ```
 
 **Don't**
 
 ```rattle
 // Accepted by the build, but a reader has to look up what 0 is.
-let Some(path) = m.positional(0) else { return 2 };
+let Some(path) = m.positional(0) else { return EXIT_USAGE };
 ```
 
 **Sources.** segments-rs practice [[8]](../SOURCES.md#ref-8).
@@ -385,8 +396,8 @@ for _ in 0..args::ARGS_MOST + 1 {
     if count >= args::ARGS_MOST {
         let n = args::explain(&COMMAND, Problem::TooMany, &mut text);
         // If standard error can't be written, there is nobody left to tell.
-        let _ = write_all(2, &text[..n]);
-        return 2;
+        let _ = write_all(STDERR, &text[..n]);
+        return EXIT_USAGE;
     }
     list[count] = a;
     count += 1;
@@ -444,8 +455,8 @@ is plain text: [SEG-CLI-NO-COLOR](programs.md#seg-cli-no-color).
 if m.has(HELP) {
     let n = args::help(&COMMAND, &mut text);
     // Help that can't be written is nobody's loss.
-    let _ = write_all(1, &text[..n]);
-    return 0;
+    let _ = write_all(STDOUT, &text[..n]);
+    return EXIT_SUCCESS;
 }
 ```
 
@@ -936,13 +947,13 @@ a line. An `unwrap` there would be a goal that can't be closed.
 **Do**
 
 ```rattle
-let Some(path) = m.positional(FILE) else { return 2 };
+let Some(path) = m.positional(FILE) else { return EXIT_USAGE };
 let least = match m.value(LEAST) {
     Some(digits) => match args::number(digits) {
         Some(n) => n,
-        None => return 2,
+        None => return EXIT_USAGE,
     },
-    None => 1,
+    None => SHORTEST_WORD,
 };
 ```
 
@@ -1002,7 +1013,7 @@ read, or after a password was asked for, has lost that work.
 ```rattle
 if m.has(LEAST) && is_lines {
     complain(b"--least is for words; leave it out with --unit lines", b"");
-    return 2;
+    return EXIT_USAGE;
 }
 ```
 
@@ -1079,7 +1090,7 @@ for k in 0..m.len() {
     if let Slot::Option(EXCLUDE) = found.slot {
         if excluded.try_push(found.value).is_err() {
             complain(b"out of memory", b"");
-            return 1;
+            return EXIT_FAILURE;
         }
     }
 }
@@ -1135,8 +1146,8 @@ let (verb, given) = match args::verb(&VERBS, given) {
     problem => {
         let n = args::explain_verb(&VERBS, problem, &mut text);
         // If standard error can't be written, there is nobody left to tell.
-        let _ = write_all(2, &text[..n]);
-        return 2;
+        let _ = write_all(STDERR, &text[..n]);
+        return EXIT_USAGE;
     }
 };
 ```

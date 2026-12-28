@@ -279,9 +279,9 @@ fn main() -> u8
     spec { λ run. limited_to (λ _. call_on "write" 1) this-clauses run }
 {
     // A write may take only some of the bytes. A longer text needs a loop, as in `cat`.
-    match io::write(1, b"ok\n") {
-        Ok(_) => 0,
-        Err(_) => 1,
+    match io::write(STDOUT, b"ok\n") {
+        Ok(_) => EXIT_SUCCESS,
+        Err(_) => EXIT_FAILURE,
     }
 }
 ```

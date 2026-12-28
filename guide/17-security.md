@@ -803,9 +803,12 @@ attach to it without special rights. No proof covers any of this.
 **Do**
 
 ```rattle
-// 4 is PR_SET_DUMPABLE, and 0 turns it off.
-if sys::prctl_set_dumpable(4, 0) != 0 {
-    return 1;
+/// The request of `prctl` that says whether the process may leave a core file, and its value for "no".
+const PR_SET_DUMPABLE: u32 = 4;
+const NOT_DUMPABLE: usize = 0;
+
+if sys::prctl_set_dumpable(PR_SET_DUMPABLE, NOT_DUMPABLE) != 0 {
+    return EXIT_FAILURE;
 }
 ```
 
@@ -900,7 +903,7 @@ gets them has to be easy to find and to review. As arguments they also let tests
 ```rattle
 let mut seed = [0u8; 32];
 if sys::getrandom(&mut seed, 0) != 32 {
-    return 1;
+    return EXIT_FAILURE;
 }
 let key = PrivateKey::new(&seed);
 ```

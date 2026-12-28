@@ -181,7 +181,7 @@ this guide's decision. One comment for a group of such lines, or on the helper t
 
 ```rattle
 // Nothing is left to report to if standard error is closed.
-let _ = write_all(2, b"the file is cut short\n");
+let _ = write_all(STDERR, b"the file is cut short\n");
 ```
 
 **Sources.** Clippy
@@ -504,7 +504,7 @@ let Some(byte) = packet.get(0) else {
 ```rattle
 let Some(byte) = packet.get(0) else {
     // Unwise: the caller reports the same fault again.
-    let _ = write_all(2, b"the packet is empty\n");
+    let _ = write_all(STDERR, b"the packet is empty\n");
     return Err(Fault::Empty);
 };
 ```

@@ -562,18 +562,19 @@ variants listed in a `match` all the same.
 
 ```rattle
 match fault {
-    Fault::Empty => 1,
-    Fault::TooLong | Fault::NoMemory => 2,
+    Fault::Empty => STATUS_EMPTY,
+    Fault::TooLong | Fault::NoMemory => STATUS_TOO_MUCH,
 }
 ```
 
 **Don't**
 
 ```rattle
-// Unwise: a variant that is added next year gets status 2 without anyone deciding so.
+// Unwise: a variant that is added next year gets the status for too much, and nobody decided
+// that.
 match fault {
-    Fault::Empty => 1,
-    _ => 2,
+    Fault::Empty => STATUS_EMPTY,
+    _ => STATUS_TOO_MUCH,
 }
 ```
 

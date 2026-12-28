@@ -328,7 +328,7 @@ pub fn greet() -> Result<usize, Errno>
     always io { specs.Own (λ calls. length calls ≤ 1) io.log }
     ensures io { length io.new ≡ 1 }
 {
-    io::write(1, b"hi")
+    io::write(STDOUT, b"hi")
 }
 ```
 
