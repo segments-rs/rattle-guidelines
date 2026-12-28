@@ -443,6 +443,7 @@ exceptions, is on that page under its name.
 ! TRUST-CONTRACTS-MISLEAD: Read the contract, not only the verdict
 + TRUST-LIBRARY-ALONE: Rely on a library through a verified program
 + TRUST-FRONT-END: Test what the proof takes from the front end
+- TRUST-SIGNED-HISTORY: Sign commits, and keep the main branch from being rewritten
 ! TRUST-NEVER-WEAKEN: Never weaken a promise to pass a build
 ! TRUST-NO-HATCHES: Ship nothing that goes around a proof
 ! TRUST-AXIOMS: Know every axiom by name

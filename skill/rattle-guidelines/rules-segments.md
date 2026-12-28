@@ -65,6 +65,7 @@ exceptions, is on that page under its name.
 + SEG-GIT-SUBJECT: Write the subject as `area: what is now true`
 + SEG-GIT-SAY-WHAT-RAN: Say in the message what was built and tested
 ! SEG-GIT-SIGNED: Sign every public commit with the release key
+! SEG-GIT-PROTECTED: Give every public repository the two rulesets
 ! SEG-PUB-FROM-A-COMMIT: Publish from a clean checkout of a commit
 ! SEG-PUB-CAPTURED: Capture the output that the site shows
 ! SEG-PUB-NO-DEAD-LINKS: Let no published address die

@@ -280,6 +280,52 @@ verifies. A contract on the result catches this only as far as it pins the resul
 
 **Sources.** Rattle threat model [[3]](../SOURCES.md#ref-3).
 
+<a id="trust-signed-history"></a>
+### TRUST-SIGNED-HISTORY: Sign commits, and keep the main branch from being rewritten
+
+**may** · check: tool · standing: decision
+
+A project may sign its commits and tags, and set its repository to refuse three things: a commit without a valid
+signature, a forced push to the main branch, and the deletion of that branch. If it does, nobody is exempt, and the
+owner isn't either.
+
+**Why.** A verdict is the verdict of one commit, and a published result names that commit. If the branch can be
+rewritten, the commit that a reader checked can vanish. A proof shows that the code meets its contract, and nothing
+about who wrote the contract. Anybody can put any name into a commit, and only a signature shows who made it. That
+weighs more here than elsewhere: a changed `requires` or spec changes what "proved" means, and every build still
+passes ([TRUST-DIFF](#trust-diff)). The OpenSSF Scorecard counts a block on forced pushes and on deletion as the
+first step in protecting a branch, before any rule about review. An exception for administrators takes the rule away
+in the one case that it is for.
+
+It is optional because it has a price. Each contributor needs a key and has to keep it safe, a lost key stops the
+work, and a mistake in the history can no longer be repaired by rewriting it. A project of one person on one machine
+may well do without. The segments-rs project asks it of itself:
+[SEG-GIT-PROTECTED](../segments/changes.md#seg-git-protected).
+
+**Do**
+
+```sh
+git config commit.gpgsign true
+git config tag.gpgsign true
+# G is a good signature. Anything else is a reason not to push.
+git log --format='%h %G? %s' origin/main..
+```
+
+**Exceptions.** A history that holds what must not stay public, such as a secret or unlawful content, is rewritten all
+the same. The owner lifts the rule for that one push, says so, and sets it again.
+
+**Sources.** GitHub Docs ([About commit signature
+verification](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification),
+[Available rules for rulesets: Require signed
+commits](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-signed-commits),
+[Block force
+pushes](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#block-force-pushes),
+[Restrict
+deletions](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#restrict-deletions))
+[[65]](../SOURCES.md#ref-65); [OpenSSF Scorecard,
+Branch-Protection](https://github.com/ossf/scorecard/blob/main/docs/checks.md#branch-protection)
+[[66]](../SOURCES.md#ref-66).
+
 ## Shortcuts that are never taken
 
 <a id="trust-never-weaken"></a>

@@ -7,7 +7,7 @@ Rattle guidelines 2026.12.27-draft. This page is written by `tools/index.py` fro
 `segments/`: don't edit it. Each line is a rule's name, its level, and its first sentence. The name links to
 the rule, with its reason, examples and sources.
 
-600 rules: 184 must, 372 should, 44 may.
+602 rules: 185 must, 372 should, 45 may.
 
 ## The language
 
@@ -447,6 +447,7 @@ the rule, with its reason, examples and sources.
 - [TRUST-CONTRACTS-MISLEAD](guide/19-trust.md#trust-contracts-mislead) (must): A verdict says that code meets its contract, not that the contract says what you need.
 - [TRUST-LIBRARY-ALONE](guide/19-trust.md#trust-library-alone) (should): Don't rely on a library's contract only because the library builds.
 - [TRUST-FRONT-END](guide/19-trust.md#trust-front-end) (should): Test proved code too, above all code whose meaning depends on method lookup, coercions, named impls or macros.
+- [TRUST-SIGNED-HISTORY](guide/19-trust.md#trust-signed-history) (may): A project may sign its commits and tags, and set its repository to refuse three things: a commit without a valid signature, a forced push to the main branch, and the deletion of that branch.
 - [TRUST-NEVER-WEAKEN](guide/19-trust.md#trust-never-weaken) (must): Don't get a build to pass by weakening a contract, strengthening a `requires`, widening a limit or an allowlist, or adding a way around a proof.
 - [TRUST-NO-HATCHES](guide/19-trust.md#trust-no-hatches) (must): Nothing that ships has `proved = False`, `unproved`, `unproved_tests` or `axioms` in its Bazel rule.
 - [TRUST-AXIOMS](guide/19-trust.md#trust-axioms) (must): Use no axiom unless the owner decided on it.
@@ -532,6 +533,7 @@ the rule, with its reason, examples and sources.
 - [SEG-GIT-SUBJECT](segments/changes.md#seg-git-subject) (should): Start a commit's subject with the crate or folder and a colon.
 - [SEG-GIT-SAY-WHAT-RAN](segments/changes.md#seg-git-say-what-ran) (should): In the message of a change to code, say which targets were built and tested, and that they passed.
 - [SEG-GIT-SIGNED](segments/changes.md#seg-git-signed) (must): In a public repository, sign every commit and tag with the release key.
+- [SEG-GIT-PROTECTED](segments/changes.md#seg-git-protected) (must): Every public repository of the project has two rulesets, both active, and nobody may bypass them.
 - [SEG-PUB-FROM-A-COMMIT](segments/changes.md#seg-pub-from-a-commit) (must): Build what is published from a clean checkout of one commit, never from a working tree.
 - [SEG-PUB-CAPTURED](segments/changes.md#seg-pub-captured) (must): Output of a program that the site shows is captured by running the program.
 - [SEG-PUB-NO-DEAD-LINKS](segments/changes.md#seg-pub-no-dead-links) (must): Keep every address that was ever published.
@@ -699,7 +701,7 @@ the rule, with its reason, examples and sources.
 
 ## Decisions
 
-208 rules. Where sources or code disagreed, and the guide picked a side. Read these first when you review the guide.
+209 rules. Where sources or code disagreed, and the guide picked a side. Read these first when you review the guide.
 
 - [PRIN-PROVE-NOT-HOPE](guide/01-principles.md#prin-prove-not-hope) (should): Where a proof can settle it, ask for the proof
 - [PRIN-ORDER](guide/01-principles.md#prin-order) (should): When two rules pull apart, decide in this order
@@ -839,6 +841,7 @@ the rule, with its reason, examples and sources.
 - [SEC-ERROR-TELLS-LITTLE](guide/17-security.md#sec-error-tells-little) (should): Tell a stranger little about a failure
 - [SEC-SAFE-DEFAULTS](guide/17-security.md#sec-safe-defaults) (should): Make the safe choice the one that needs no words
 - [TRUST-SAY-FOR-WHICH](guide/19-trust.md#trust-say-for-which) (should): Say for which inputs and which build it is proved
+- [TRUST-SIGNED-HISTORY](guide/19-trust.md#trust-signed-history) (may): Sign commits, and keep the main branch from being rewritten
 - [TRUST-OUTSIDE-MAY-FAIL](guide/19-trust.md#trust-outside-may-fail) (should): Let an assumed contract allow all that the real code can do
 - [SEG-ARG-INDEX-NAMES](segments/arguments.md#seg-arg-index-names) (should): Name the place of each option and positional
 - [SEG-ARG-PROGRAM-NAME](segments/arguments.md#seg-arg-program-name) (should): Call the program what the user types

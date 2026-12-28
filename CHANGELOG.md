@@ -19,6 +19,12 @@ The first draft, written against Rattle at commit `3237c149` (segments.rs releas
 - The text is under CC BY 4.0 and the code under Apache-2.0. Every rule cites its sources with numbered marks that
   lead to `SOURCES.md`.
 
+Added after the first commit, on the same day:
+
+- `SEG-GIT-PROTECTED` (must, for segments-rs): every public repository has the rulesets "Default branch" and "Signed
+  commits".
+- `TRUST-SIGNED-HISTORY` (may, for everyone): sign commits, and keep the main branch from being rewritten.
+
 How far the examples were checked, with the image `dist.segments.rs/rattle:2026.12.25` and without Bazel, so as
 trials and not verdicts:
 
@@ -41,8 +47,8 @@ trials and not verdicts:
 
 How the sources are cited:
 
-- 64 references in `SOURCES.md`. Every rule names what it rests on, and 326 rules link at least one source to the
-  exact section. 218 rules also name other guides that say the same thing, under "Also in".
+- 66 references in `SOURCES.md`. Every rule names what it rests on, and 329 rules link at least one source to the
+  exact section. 219 rules also name other guides that say the same thing, under "Also in".
 - Links were checked when they were written. Nothing rechecks them.
 
 Not yet done:

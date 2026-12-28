@@ -241,7 +241,44 @@ git log --format='%h %G?' origin/main..
 
 **Exceptions.** For the first push of a repository there is no `origin/main` yet: leave out the range.
 
-**Sources.** segments-rs practice [[8]](../SOURCES.md#ref-8).
+**Sources.** segments-rs practice [[8]](../SOURCES.md#ref-8). See also [SEG-GIT-PROTECTED](#seg-git-protected).
+
+<a id="seg-git-protected"></a>
+### SEG-GIT-PROTECTED: Give every public repository the two rulesets
+
+**must** · check: tool · standing: practice
+
+Every public repository of the project has two rulesets, both active, and nobody may bypass them. "Default branch"
+refuses the deletion of the default branch and forced pushes to it. "Signed commits" refuses, on every branch, a commit
+without a valid signature. A new repository gets both on the day of its first push.
+
+**Why.** [SEG-GIT-SIGNED](#seg-git-signed) is a rule for whoever commits, and such a rule is broken on the day when
+somebody forgets it. With the rulesets, GitHub refuses the push. The first of them keeps a commit from vanishing that a
+proof run's results or a release name. A new repository starts with no ruleset at all: on 27 December 2026 six of the
+project's seven public repositories had both, and the seventh, this guide's, got them that day. For others this is a
+choice, [TRUST-SIGNED-HISTORY](../guide/19-trust.md#trust-signed-history), and for the project it isn't.
+
+**Do**
+
+```console
+$ gh api repos/segments-rs/NAME/rulesets --jq '.[] | "\(.name): \(.enforcement)"'
+Default branch: active
+Signed commits: active
+```
+
+**Exceptions.** None for a push. If history has to be rewritten because something in it must not stay public, the
+owner takes the ruleset off for that push and sets it again the same day.
+
+**Sources.** segments-rs practice [[8]](../SOURCES.md#ref-8); GitHub Docs ([Available rules for rulesets: Require
+signed
+commits](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-signed-commits),
+[Block force
+pushes](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#block-force-pushes),
+[Restrict
+deletions](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#restrict-deletions))
+[[65]](../SOURCES.md#ref-65). Also in: [OpenSSF Scorecard,
+Branch-Protection](https://github.com/ossf/scorecard/blob/main/docs/checks.md#branch-protection)
+[[66]](../SOURCES.md#ref-66).
 
 ## Publishing
 

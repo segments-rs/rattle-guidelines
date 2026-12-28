@@ -339,6 +339,16 @@
    "number": 64,
    "name": "Buf",
    "link": "SOURCES.md#ref-64"
+  },
+  {
+   "number": 65,
+   "name": "GitHub Docs",
+   "link": "SOURCES.md#ref-65"
+  },
+  {
+   "number": 66,
+   "name": "OpenSSF Scorecard",
+   "link": "SOURCES.md#ref-66"
   }
  ],
  "pages": [
@@ -853,6 +863,7 @@
     "TRUST-CONTRACTS-MISLEAD",
     "TRUST-LIBRARY-ALONE",
     "TRUST-FRONT-END",
+    "TRUST-SIGNED-HISTORY",
     "TRUST-NEVER-WEAKEN",
     "TRUST-NO-HATCHES",
     "TRUST-AXIOMS",
@@ -954,6 +965,7 @@
     "SEG-GIT-SUBJECT",
     "SEG-GIT-SAY-WHAT-RAN",
     "SEG-GIT-SIGNED",
+    "SEG-GIT-PROTECTED",
     "SEG-PUB-FROM-A-COMMIT",
     "SEG-PUB-CAPTURED",
     "SEG-PUB-NO-DEAD-LINKS"
@@ -17000,6 +17012,42 @@
    "summary": "Test proved code too, above all code whose meaning depends on method lookup, coercions, named impls or macros."
   },
   {
+   "id": "TRUST-SIGNED-HISTORY",
+   "title": "Sign commits, and keep the main branch from being rewritten",
+   "level": "may",
+   "check": "tool",
+   "standing": "decision",
+   "scope": "language",
+   "area": "TRUST",
+   "page": "guide/19-trust.md",
+   "link": "guide/19-trust.md#trust-signed-history",
+   "statement": "A project may sign its commits and tags, and set its repository to refuse three things: a commit without a valid signature, a forced push to the main branch, and the deletion of that branch. If it does, nobody is exempt, and the owner isn't either.",
+   "sources": [
+    {
+     "ref": 65,
+     "name": "GitHub Docs",
+     "cited": "GitHub Docs (About commit signature verification, Available rules for rulesets: Require signed commits, Block force pushes, Restrict deletions)",
+     "links": [
+      "https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification",
+      "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-signed-commits",
+      "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#block-force-pushes",
+      "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#restrict-deletions"
+     ]
+    },
+    {
+     "ref": 66,
+     "name": "OpenSSF Scorecard",
+     "cited": "OpenSSF Scorecard, Branch-Protection",
+     "links": [
+      "https://github.com/ossf/scorecard/blob/main/docs/checks.md#branch-protection"
+     ]
+    }
+   ],
+   "also_in": [],
+   "see_also": [],
+   "summary": "A project may sign its commits and tags, and set its repository to refuse three things: a commit without a valid signature, a forced push to the main branch, and the deletion of that branch."
+  },
+  {
    "id": "TRUST-NEVER-WEAKEN",
    "title": "Never weaken a promise to pass a build",
    "level": "must",
@@ -19642,8 +19690,52 @@
     }
    ],
    "also_in": [],
-   "see_also": [],
+   "see_also": [
+    "SEG-GIT-PROTECTED"
+   ],
    "summary": "In a public repository, sign every commit and tag with the release key."
+  },
+  {
+   "id": "SEG-GIT-PROTECTED",
+   "title": "Give every public repository the two rulesets",
+   "level": "must",
+   "check": "tool",
+   "standing": "practice",
+   "scope": "segments",
+   "area": "SEG-GIT",
+   "page": "segments/changes.md",
+   "link": "segments/changes.md#seg-git-protected",
+   "statement": "Every public repository of the project has two rulesets, both active, and nobody may bypass them. \"Default branch\" refuses the deletion of the default branch and forced pushes to it. \"Signed commits\" refuses, on every branch, a commit without a valid signature. A new repository gets both on the day of its first push.",
+   "sources": [
+    {
+     "ref": 8,
+     "name": "segments-rs practice",
+     "cited": "segments-rs practice",
+     "links": []
+    },
+    {
+     "ref": 65,
+     "name": "GitHub Docs",
+     "cited": "GitHub Docs (Available rules for rulesets: Require signed commits, Block force pushes, Restrict deletions)",
+     "links": [
+      "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-signed-commits",
+      "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#block-force-pushes",
+      "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#restrict-deletions"
+     ]
+    }
+   ],
+   "also_in": [
+    {
+     "ref": 66,
+     "name": "OpenSSF Scorecard",
+     "cited": "OpenSSF Scorecard, Branch-Protection",
+     "links": [
+      "https://github.com/ossf/scorecard/blob/main/docs/checks.md#branch-protection"
+     ]
+    }
+   ],
+   "see_also": [],
+   "summary": "Every public repository of the project has two rulesets, both active, and nobody may bypass them."
   },
   {
    "id": "SEG-PUB-FROM-A-COMMIT",

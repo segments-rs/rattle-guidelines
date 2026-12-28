@@ -55,6 +55,8 @@ or endorsed this guide:
                                             Google. CC BY 4.0. https://developers.google.com/style
   gRPC, the guides of grpc.io               Copyright 2015-present gRPC Authors. CC BY 4.0.
                                             https://grpc.io/docs/guides/
+  GitHub Docs: the pages on rulesets and on commit signature verification
+                                            GitHub, Inc. CC BY 4.0. https://docs.github.com/
   Effective Go, and Go Code Review Comments The Go Authors. CC BY 4.0. https://go.dev/doc/effective_go
   Effective Dart                            Copyright 2012, the Dart project authors. CC BY 4.0.
                                             https://dart.dev/effective-dart
@@ -139,6 +141,8 @@ Under the Apache License 2.0:
                                 Copyright Google LLC
   Buf (names and purposes of its rules, from its source)
                                 Copyright 2020-2026 Buf Technologies, Inc.
+  OpenSSF Scorecard (its check "Branch-Protection")
+                                Copyright 2020 OpenSSF Scorecard Authors
 
 Under the BSD 3-Clause License:
 

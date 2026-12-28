@@ -384,6 +384,18 @@ Apache-2.0. Credit: the gRPC authors (its license file names no holder).
 source. <https://github.com/bufbuild/buf>. Apache-2.0. Credit: Copyright 2020-2026 Buf Technologies, Inc. Its
 documentation at buf.build has no open license and wasn't used.
 
+### Repositories
+
+<a id="ref-65"></a>
+**[65] GitHub Docs.** GitHub, the documentation of rulesets and of commit signature verification.
+<https://docs.github.com/>, from [github/docs](https://github.com/github/docs). Text CC BY 4.0. Credit: GitHub, Inc.
+Reworded.
+
+<a id="ref-66"></a>
+**[66] OpenSSF Scorecard.** The OpenSSF Scorecard project, the check "Branch-Protection" in its list of checks.
+<https://github.com/ossf/scorecard/blob/main/docs/checks.md>. Apache-2.0. Credit: Copyright 2020 OpenSSF Scorecard
+Authors.
+
 ## Pointed to, and not built on
 
 These were not opened for their rules. Where this guide names one, it only points to it.
