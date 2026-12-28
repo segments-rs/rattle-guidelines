@@ -7,7 +7,7 @@ Rattle guidelines 2026.12.27-draft. This page is written by `tools/index.py` fro
 `segments/`: don't edit it. Each line is a rule's name, its level, and its first sentence. The name links to
 the rule, with its reason, examples and sources.
 
-602 rules: 185 must, 372 should, 45 may.
+605 rules: 186 must, 374 should, 45 may.
 
 ## The language
 
@@ -97,6 +97,7 @@ the rule, with its reason, examples and sources.
 - [NAME-COUNT](guide/04-names.md#name-count) (should): Name a number of things for the thing, and then `_count`: `word_count`.
 - [NAME-RANGE](guide/04-names.md#name-range) (should): Call the ends of a range `start` and `end` if the end is the first place that no longer belongs to it, as in `a..b`, and `first` and `last` if both belong to it.
 - [NAME-LIMITS](guide/04-names.md#name-limits) (should): Make every limit a named constant whose name says which way it limits: the most that is allowed, or the least.
+- [NAME-NUMBERS](guide/04-names.md#name-numbers) (should): A number that stands for something has a name: a descriptor, an exit status, a request code, a port, a default.
 - [NAME-TYPE-PARAMS](guide/04-names.md#name-type-params) (may): A type parameter is a single capital (`T`, `V: Validate`) and a lifetime a short lower-case word (`'a`).
 - [NAME-RESERVED](guide/04-names.md#name-reserved) (should): Don't give a parameter of a function with a contract, or the function itself, a name that AnTT reserves: `data`, `record`, `module`, `package`, `open`, `elim`, `axiom`, `abbrev`, `unfold`, `unfolding`, `unfoldable`, `ruleset`, `mutual`, `infix`, `infixl`, `infixr`, `Type`, `coe`, `fcoe`, `tcoe`, `com` or `hcom`.
 - [NAME-NO-LIBRARY-NAMES](guide/04-names.md#name-no-library-names) (must): A `ghost` import can't bring in anything that is named like an AnTT library, such as `text`, `native` or `std`.
@@ -189,6 +190,7 @@ the rule, with its reason, examples and sources.
 - [NUM-FLOAT-EQUALITY](guide/08-numbers.md#num-float-equality) (should): Don't compare computed floats with `==`.
 - [NUM-LITERALS](guide/08-numbers.md#num-literals) (may): Write a suffix or a type where a reader can't see a literal's type from its line: `[0u8; 64]`, `let mut n: usize = 0`.
 - [NUM-NAT-IN-CLAUSES](guide/08-numbers.md#num-nat-in-clauses) (must): In clauses and specs a `u8` to `u64` and a `usize` is a natural number, where `-` stops at 0 and `n / 0` is 0.
+- [NUM-READABLE](guide/08-numbers.md#num-readable) (must): Write a constant's value in the form in which its source gives it: text as text, an object identifier as `1.2.840.113549.1.1.11`, a date as a date.
 - [NUM-BYTE-ORDER](guide/08-numbers.md#num-byte-order) (may): Turn bytes into a number either with the library's `from_be_bytes` and `from_le_bytes`, or by arithmetic (`high * 256 + low`, or shifts and `|`).
 - [NUM-COMPOUND](guide/08-numbers.md#num-compound) (may): Write `count += 1` and `flags |= bit`, not `count = count + 1` and `flags = flags | bit`.
 
@@ -624,6 +626,7 @@ the rule, with its reason, examples and sources.
 - [SEG-CLI-MORE-STATUSES](segments/programs.md#seg-cli-more-statuses) (should): A program that needs more statuses names each as a constant, gives it one meaning, and lists them all in its `//!` text.
 - [SEG-CLI-NO-GRPC-STATUS](segments/programs.md#seg-cli-no-grpc-status) (should): A gRPC code is never an exit status.
 - [SEG-CLI-LOOKALIKES](segments/programs.md#seg-cli-lookalikes) (may): A program that stands in for a known tool follows that tool in its options, its statuses and where it writes, and says so in its `//!` text.
+- [SEG-CLI-NAMED-NUMBERS](segments/programs.md#seg-cli-named-numbers) (should): A program writes `STDIN`, `STDOUT` and `STDERR` for the descriptors 0, 1 and 2, and `EXIT_SUCCESS`, `EXIT_FAILURE` and `EXIT_USAGE` for the statuses 0, 1 and 2.
 - [SEG-CLI-STREAMS](segments/programs.md#seg-cli-streams) (must): Results go to standard output, and complaints, warnings and notes to standard error.
 - [SEG-CLI-COMPLAIN](segments/programs.md#seg-cli-complain) (should): A complaint is one line: the program's name, a colon, and what is wrong, in lower case and without a period.
 - [SEG-CLI-SAY-THE-LIMIT](segments/programs.md#seg-cli-say-the-limit) (should): A complaint about a limit gives both numbers, what was found and what is allowed.
@@ -701,7 +704,7 @@ the rule, with its reason, examples and sources.
 
 ## Decisions
 
-209 rules. Where sources or code disagreed, and the guide picked a side. Read these first when you review the guide.
+212 rules. Where sources or code disagreed, and the guide picked a side. Read these first when you review the guide.
 
 - [PRIN-PROVE-NOT-HOPE](guide/01-principles.md#prin-prove-not-hope) (should): Where a proof can settle it, ask for the proof
 - [PRIN-ORDER](guide/01-principles.md#prin-order) (should): When two rules pull apart, decide in this order
@@ -737,6 +740,7 @@ the rule, with its reason, examples and sources.
 - [NAME-UNITS](guide/04-names.md#name-units) (should): Put the unit in the name
 - [NAME-COUNT](guide/04-names.md#name-count) (should): End the name of a number of things in `_count`
 - [NAME-RANGE](guide/04-names.md#name-range) (should): Say by the names whether the end belongs to the range
+- [NAME-NUMBERS](guide/04-names.md#name-numbers) (should): Give a number that stands for something a name
 - [NAME-CLAUSE](guide/04-names.md#name-clause) (should): Name a clause for its promise
 - [NAME-CLAUSE-WORDS](guide/04-names.md#name-clause-words) (should): Use one word for one promise
 - [NAME-LEMMA](guide/04-names.md#name-lemma) (should): Build a lemma's name from its statement
@@ -772,6 +776,7 @@ the rule, with its reason, examples and sources.
 - [NUM-WRAP-MEANS-WRAP](guide/08-numbers.md#num-wrap-means-wrap) (should): Wrap only where wrapping is meant
 - [NUM-FLOAT-INPUT](guide/08-numbers.md#num-float-input) (should): Refuse infinity as well as NaN from outside
 - [NUM-FLOAT-EQUALITY](guide/08-numbers.md#num-float-equality) (should): Compare floats by a bound, or by their bits
+- [NUM-READABLE](guide/08-numbers.md#num-readable) (must): Write a constant in the form that a person can check
 - [NUM-BYTE-ORDER](guide/08-numbers.md#num-byte-order) (may): Build numbers from bytes in one way
 - [NUM-COMPOUND](guide/08-numbers.md#num-compound) (may): Use the compound assignment
 - [FLOW-NEST-LITTLE](guide/09-flow.md#flow-nest-little) (may): Nest at most three blocks deep
@@ -884,6 +889,7 @@ the rule, with its reason, examples and sources.
 - [SEG-CLI-NARROW](segments/programs.md#seg-cli-narrow) (should): Limit writing to descriptors 1 and 2
 - [SEG-CLI-PIN](segments/programs.md#seg-cli-pin) (should): Pin the guarantee of `main`
 - [SEG-CLI-STATUS](segments/programs.md#seg-cli-status) (should): Return 0, 1 or 2
+- [SEG-CLI-NAMED-NUMBERS](segments/programs.md#seg-cli-named-numbers) (should): Write descriptors and statuses by name
 - [SEG-CLI-COMPLAIN](segments/programs.md#seg-cli-complain) (should): Complain in one line, `program: what is wrong`
 - [SEG-CLI-SAY-THE-LIMIT](segments/programs.md#seg-cli-say-the-limit) (should): Give the value and the limit
 - [SEG-CLI-VISIBLE](segments/programs.md#seg-cli-visible) (should): Make other people's text visible

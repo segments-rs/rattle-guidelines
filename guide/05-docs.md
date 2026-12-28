@@ -578,7 +578,7 @@ also allow block comments.
 
 ```sh
 # Finds the marks and the block comments. Code that is commented out takes a reader.
-grep -rnE --include='*.rt' --include='*.antt' '^ *(//|--).*(TODO|FIXME)|^ */\*' .
+grep -rnE --include='*.rt' --include='*.antt' '^ *(//|--).*(TODO|FIXME)|^ */\*' . | grep -v 'TODO: maybe '
 ```
 
 **Don't**
@@ -587,6 +587,10 @@ grep -rnE --include='*.rt' --include='*.antt' '^ *(//|--).*(TODO|FIXME)|^ */\*' 
 // TODO: handle longer keys
 // let key = shorten(key);
 ```
+
+**Exceptions.** One mark is asked for: `// TODO: maybe` and a value, above a constant that nothing has checked
+([NUM-READABLE](08-numbers.md#num-readable)). It isn't a note of work to do somewhere else. It says of this one line
+that it may be wrong, and it goes when the value is checked.
 
 **Sources.** [Rust Style Guide, Comments](https://doc.rust-lang.org/nightly/style-guide/index.html#comments)
 [[9]](../SOURCES.md#ref-9); [Rust documentation, compiler developer guide:

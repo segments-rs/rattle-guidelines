@@ -11,10 +11,11 @@ a working shape from.
 | [sift](sift) | A loop over items and a loop over indices, each with its invariant; a measure; two named clauses, `hit` and `miss`; one goal answered by hand; a lemma in the default tactic's rule set | The `rattle` skill |
 | [spikes](spikes) | The invariant of a counting loop: the postcondition made general, and the bound that keeps the count from overflowing | Rattle's reference, "A loop" |
 | [even](even) | A type with an invariant (a `ghost` field) and a model, and a constructor that proves both | Rattle's guide, "Invariants and models" |
+| [readable](readable) | Constants that a person can read: names for descriptors and statuses, bytes that a `const fn` makes from their written form when the crate is built, bytes that the build compares with it, and the mark for a value that nobody has checked ([NUM-READABLE](../guide/08-numbers.md#num-readable)) | Ours |
 | [traps](traps) | Seventeen contracts that say less than they seem: each body is plainly wrong, and the build accepts each. One for each trap in [the chapter on contracts](../guide/12-contracts.md) | This guide |
 
 Each file says where it comes from. The first three are Anthropic's examples, under the Apache License 2.0, with our
-headers and documentation lines added. `traps` is ours, and nothing in it is to be copied.
+headers and documentation lines added. `readable` and `traps` are ours, and nothing in `traps` is to be copied.
 
 ## How they were checked
 
@@ -25,7 +26,7 @@ headers and documentation lines added. `traps` is ours, and nothing in it is to 
 
 `check.sh` runs the compiler's own steps on a crate (`interface`, `contracts`, `bodies`, `theorem`) in the Docker
 image of a segments.rs release, without Bazel. On 27 December 2026, with the image `dist.segments.rs/rattle:2026.12.25`
-(Rattle at commit `3237c149`), all four ended with "its proofs check". A copy of `sift` with one comparison turned
+(Rattle at commit `3237c149`), all five ended with "its proofs check". A copy of `sift` with one comparison turned
 round (`x <= limit` for `x < limit`) was refused, at the goal `loop-x-preserved` of `small`.
 
 **This is a trial, and not a verdict.** It says that the proofs check. A verdict comes only from `bazel build` in a

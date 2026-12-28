@@ -1,0 +1,100 @@
+// SPDX-FileCopyrightText: 2026 Andrii Co.
+// SPDX-License-Identifier: Apache-2.0
+
+//! Constants that a person can read, and that the build checks: names for bare numbers, bytes that are made from
+//! their written form, bytes that are checked against it, and how to mark a value that nobody has checked.
+
+#![targets("x86_64-linux")]
+
+/// The descriptors that a program starts with.
+pub const STDIN: u32 = 0;
+pub const STDOUT: u32 = 1;
+pub const STDERR: u32 = 2;
+
+/// What `main` returns: it did what was asked, something failed, or the command line is wrong.
+pub const EXIT_SUCCESS: u8 = 0;
+pub const EXIT_FAILURE: u8 = 1;
+pub const EXIT_USAGE: u8 = 2;
+
+/// The contents of a DER OBJECT IDENTIFIER (X.690, 8.19) from its dotted form, such as `1.2.840.113549.1.1.11`.
+/// It is for constants, so the compiler runs it: a text that isn't a dotted identifier, or one that doesn't come to
+/// `N` bytes, stops the build.
+pub const fn oid<const N: usize>(dotted: &[u8]) -> [u8; N]
+    panics_only_if { ⊤ }
+{
+    let mut out = [0u8; N];
+    let mut at: usize = 0;
+    let mut arc: u64 = 0;
+    let mut first: u64 = 0;
+    // Which number is being read: 0, 1, and then 2 for every later one.
+    let mut index: usize = 0;
+    for i in 0..dotted.len() + 1 {
+        if i < dotted.len() && dotted[i] != b'.' {
+            let digit = dotted[i];
+            assert!(digit >= b'0' && digit <= b'9' && arc < 1 << 50);
+            arc = arc * 10 + (digit - b'0') as u64;
+        } else {
+            // A number ends here. The first two share a byte.
+            if index == 0 {
+                first = arc;
+            } else {
+                assert!(first < 3 && arc < 1 << 50);
+                let value = if index == 1 { first * 40 + arc } else { arc };
+                // Seven bits to a byte, the highest first, and a mark on every byte but the last.
+                for k in 0..8usize {
+                    let place = 7 - k;
+                    let rest = value >> (7 * place);
+                    if place == 0 || rest != 0 {
+                        let more: u8 = if place > 0 { 0x80 } else { 0 };
+                        assert!(at < N);
+                        out[at] = (rest % 128) as u8 + more;
+                        at += 1;
+                    }
+                }
+            }
+            if index < 2 {
+                index += 1;
+            }
+            arc = 0;
+        }
+    }
+    assert!(at == N && index == 2);
+    out
+}
+
+/// Whether two byte strings are the same. `==` on slices isn't for constants, and this is.
+pub const fn same(a: &[u8], b: &[u8]) -> bool {
+    if a.len() != b.len() {
+        return false;
+    }
+    for i in 0..a.len() {
+        if a[i] != b[i] {
+            return false;
+        }
+    }
+    true
+}
+
+// First choice: the value is written as its standard writes it, and the bytes are made from that.
+
+/// DSTU 7564, Kupyna-256.
+pub const KUPYNA256: [u8; 11] = oid(b"1.2.804.2.1.1.1.1.2.2.1");
+
+// Second choice: the bytes stay as they came, and the build compares them with the written form. It stops at the
+// line of the check if they differ.
+
+/// id-kp-timeStamping, as a capture of a certificate has it.
+pub const STAMPING: &[u8] = b"\x2b\x06\x01\x05\x05\x07\x03\x08";
+const STAMPING_IS_CHECKED: () = assert!(same(STAMPING, &oid::<8>(b"1.3.6.1.5.5.7.3.8")));
+
+// Third choice: nothing here turns a date into seconds, so nothing checks this number. The line says so, and says
+// what the number is meant to be.
+
+// TODO: maybe 2026-12-27 00:00:00 UTC
+pub const WRITTEN_AFTER: u64 = 1_798_329_600;
+
+// `oid` itself, against bytes that are known from elsewhere: sha256WithRSAEncryption, SHA-256 and Kupyna-256 as the
+// segments-rs crates have them, where tests compare them with what other programs' encoders write.
+const KNOWN_RSA: () = assert!(same(&oid::<9>(b"1.2.840.113549.1.1.11"), b"\x2a\x86\x48\x86\xf7\x0d\x01\x01\x0b"));
+const KNOWN_SHA256: () = assert!(same(&oid::<9>(b"2.16.840.1.101.3.4.2.1"), b"\x60\x86\x48\x01\x65\x03\x04\x02\x01"));
+const KNOWN_KUPYNA: () = assert!(same(&KUPYNA256, b"\x2a\x86\x24\x02\x01\x01\x01\x01\x02\x02\x01"));

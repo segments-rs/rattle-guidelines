@@ -156,6 +156,7 @@ exceptions, is on that page under its name.
 + SEG-CLI-MORE-STATUSES: Name each further status
 + SEG-CLI-NO-GRPC-STATUS: Don't return a gRPC code as the status
 - SEG-CLI-LOOKALIKES: Follow the tool that you stand in for
++ SEG-CLI-NAMED-NUMBERS: Write descriptors and statuses by name
 ! SEG-CLI-STREAMS: Results to standard output, complaints to standard error
 + SEG-CLI-COMPLAIN: Complain in one line, `program: what is wrong`
 + SEG-CLI-SAY-THE-LIMIT: Give the value and the limit

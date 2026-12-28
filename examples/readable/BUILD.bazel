@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Andrii Co.
+# SPDX-License-Identifier: Apache-2.0
+
+# Constants that a person can read: names for bare numbers, and bytes made from their written form.
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "readable",
+    # Its constants are computed from byte strings, which are the library's slices.
+    const_eval = True,
+    deps = ["@rattle//library/std"],
+)

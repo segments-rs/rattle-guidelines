@@ -60,6 +60,10 @@ for name in "$@"; do
     [ -f "$root" ] || { echo "$name: no src/lib.rt" >&2; failed=1; continue; }
     mapfile -t specs < <(antt_files --antt "$crate/specs")
     mapfile -t proofs < <(antt_files --antt "$crate/proofs")
+    # A crate whose constants are computed from library types says `const_eval = True`, and every step then takes the
+    # library's layouts, as the Bazel rule gives them.
+    computed=()
+    grep -q 'const_eval = True' "$crate/BUILD.bazel" 2>/dev/null && computed=("${layouts[@]}")
     step() { # LABEL then the compiler's words
         local label=$1 out rc; shift
         out=$(cd "$work" && "$R/build/rattle" "$@" 2>&1); rc=$?
@@ -68,11 +72,11 @@ for name in "$@"; do
     if step interface interface --crate-name "$name" --output "$name.rti" "${interfaces[@]}" \
             --codegen-output "$name.rtc" "${layouts[@]}" "$root" &&
         step contracts contracts --crate-name "$name" --output "$name.contracts" "${interfaces[@]}" "${proving[@]}" \
-            --library-crates "${LIBRARY// /,}" "${specs[@]}" "$root" &&
+            "${computed[@]}" --library-crates "${LIBRARY// /,}" "${specs[@]}" "$root" &&
         step bodies bodies --crate-name "$name" --output "$name.rtb" "${interfaces[@]}" \
             --export-output "$name.rtg" "${layouts[@]}" "$root" &&
         step theorem theorem --crate-name "$name" --output "$name.theorem" "${interfaces[@]}" "${proving[@]}" \
-            --contracts "$name.contracts" "${proofs[@]}" "$root"; then
+            "${computed[@]}" --contracts "$name.contracts" "${proofs[@]}" "$root"; then
         echo "$name: its proofs check"
     else
         failed=1

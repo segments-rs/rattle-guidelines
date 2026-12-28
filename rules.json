@@ -453,6 +453,7 @@
     "NAME-COUNT",
     "NAME-RANGE",
     "NAME-LIMITS",
+    "NAME-NUMBERS",
     "NAME-TYPE-PARAMS",
     "NAME-RESERVED",
     "NAME-NO-LIBRARY-NAMES",
@@ -561,6 +562,7 @@
     "NUM-FLOAT-EQUALITY",
     "NUM-LITERALS",
     "NUM-NAT-IN-CLAUSES",
+    "NUM-READABLE",
     "NUM-BYTE-ORDER",
     "NUM-COMPOUND"
    ]
@@ -1072,6 +1074,7 @@
     "SEG-CLI-MORE-STATUSES",
     "SEG-CLI-NO-GRPC-STATUS",
     "SEG-CLI-LOOKALIKES",
+    "SEG-CLI-NAMED-NUMBERS",
     "SEG-CLI-STREAMS",
     "SEG-CLI-COMPLAIN",
     "SEG-CLI-SAY-THE-LIMIT",
@@ -4447,6 +4450,51 @@
    ],
    "see_also": [],
    "summary": "Make every limit a named constant whose name says which way it limits: the most that is allowed, or the least."
+  },
+  {
+   "id": "NAME-NUMBERS",
+   "title": "Give a number that stands for something a name",
+   "level": "should",
+   "check": "review",
+   "standing": "decision",
+   "scope": "language",
+   "area": "NAME",
+   "page": "guide/04-names.md",
+   "link": "guide/04-names.md#name-numbers",
+   "statement": "A number that stands for something has a name: a descriptor, an exit status, a request code, a port, a default. Write the number once, where the name is defined, and the name wherever it is used. A number that only counts needs none: 0 and 1 in arithmetic, an index, a length.",
+   "sources": [
+    {
+     "ref": 1,
+     "name": "Rattle guide",
+     "cited": "Rattle guide, the program `cat` that it links for IO",
+     "links": [
+      "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/cat/src/main.rt"
+     ]
+    },
+    {
+     "ref": 23,
+     "name": "SEI CERT",
+     "cited": "SEI CERT (DCL06-C)",
+     "links": [
+      "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/recommendations/declarations-and-initialization-dcl/dcl06-c"
+     ]
+    }
+   ],
+   "also_in": [
+    {
+     "ref": 41,
+     "name": "Google style guides",
+     "cited": "Google style guides (Go: Constant names)",
+     "links": [
+      "https://google.github.io/styleguide/go/decisions#constant-names"
+     ]
+    }
+   ],
+   "see_also": [
+    "NAME-LIMITS",
+    "NUM-READABLE"
+   ],
+   "summary": "A number that stands for something has a name: a descriptor, an exit status, a request code, a port, a default."
   },
   {
    "id": "NAME-TYPE-PARAMS",
@@ -8089,6 +8137,38 @@
    "also_in": [],
    "see_also": [],
    "summary": "In clauses and specs a `u8` to `u64` and a `usize` is a natural number, where `-` stops at 0 and `n / 0` is 0."
+  },
+  {
+   "id": "NUM-READABLE",
+   "title": "Write a constant in the form that a person can check",
+   "level": "must",
+   "check": "tool",
+   "standing": "decision",
+   "scope": "language",
+   "area": "NUM",
+   "page": "guide/08-numbers.md",
+   "link": "guide/08-numbers.md#num-readable",
+   "statement": "Write a constant's value in the form in which its source gives it: text as text, an object identifier as `1.2.840.113549.1.1.11`, a date as a date. Where the code needs other bytes, a `const fn` makes them from that form when the crate is built. If that can't be done, the build compares the bytes with the written form. If that can't be done either, `// TODO: maybe` and the written form stand on the line above the bytes.",
+   "sources": [
+    {
+     "ref": 2,
+     "name": "Rattle reference",
+     "cited": "Rattle reference",
+     "links": []
+    },
+    {
+     "ref": 8,
+     "name": "segments-rs practice",
+     "cited": "segments-rs practice",
+     "links": []
+    }
+   ],
+   "also_in": [],
+   "see_also": [
+    "NAME-NUMBERS",
+    "DOC-NO-LEFTOVERS"
+   ],
+   "summary": "Write a constant's value in the form in which its source gives it: text as text, an object identifier as `1.2.840.113549.1.1.11`, a date as a date."
   },
   {
    "id": "NUM-BYTE-ORDER",
@@ -22273,6 +22353,39 @@
    "also_in": [],
    "see_also": [],
    "summary": "A program that stands in for a known tool follows that tool in its options, its statuses and where it writes, and says so in its `//!` text."
+  },
+  {
+   "id": "SEG-CLI-NAMED-NUMBERS",
+   "title": "Write descriptors and statuses by name",
+   "level": "should",
+   "check": "review",
+   "standing": "decision",
+   "scope": "segments",
+   "area": "SEG-CLI",
+   "page": "segments/programs.md",
+   "link": "segments/programs.md#seg-cli-named-numbers",
+   "statement": "A program writes `STDIN`, `STDOUT` and `STDERR` for the descriptors 0, 1 and 2, and `EXIT_SUCCESS`, `EXIT_FAILURE` and `EXIT_USAGE` for the statuses 0, 1 and 2. It defines the ones that it uses at its top, by these names, until a crate has them.",
+   "sources": [
+    {
+     "ref": 8,
+     "name": "segments-rs practice",
+     "cited": "segments-rs practice",
+     "links": []
+    },
+    {
+     "ref": 54,
+     "name": "BSD manual pages",
+     "cited": "BSD manual pages, sysexits(3)",
+     "links": [
+      "https://github.com/openbsd/src/blob/master/share/man/man3/sysexits.3"
+     ]
+    }
+   ],
+   "also_in": [],
+   "see_also": [
+    "NUM-READABLE"
+   ],
+   "summary": "A program writes `STDIN`, `STDOUT` and `STDERR` for the descriptors 0, 1 and 2, and `EXIT_SUCCESS`, `EXIT_FAILURE` and `EXIT_USAGE` for the statuses 0, 1 and 2."
   },
   {
    "id": "SEG-CLI-STREAMS",

@@ -665,6 +665,53 @@ CERT
 names](https://google.github.io/styleguide/go/decisions#constant-names), [C++: Function Argument
 Comments](https://google.github.io/styleguide/cppguide.html#Function_Argument_Comments)) [[41]](../SOURCES.md#ref-41).
 
+<a id="name-numbers"></a>
+### NAME-NUMBERS: Give a number that stands for something a name
+
+**should** · check: review · standing: decision
+
+A number that stands for something has a name: a descriptor, an exit status, a request code, a port, a default. Write
+the number once, where the name is defined, and the name wherever it is used. A number that only counts needs none: 0
+and 1 in arithmetic, an index, a length.
+
+**Why.** `write_all(2, text)` is clear only to somebody who knows that 2 is standard error, and `return 2` doesn't say
+whether 2 means a failure or a wrong command line. With a name, the meaning is written down once and a search finds
+every use. A clause can cite the name too, as `types.STDERR`. A comment beside the number says the same thing less
+well, since nothing ties it to the number, and the next line that uses the number has no comment. Rattle's own `cat`
+names its two descriptors `INPUT` and `OUTPUT`, and writes its two statuses as numbers. This guide names both.
+
+**Do**
+
+```rattle
+/// The descriptor of standard error.
+const STDERR: u32 = 2;
+/// What `main` returns for a wrong command line.
+const EXIT_USAGE: u8 = 2;
+
+let _ = write_all(STDERR, b"wordcount: --least needs a number\n");
+return EXIT_USAGE;
+```
+
+**Don't**
+
+```rattle
+// 4 is PR_SET_DUMPABLE, and 0 turns it off.
+if sys::prctl_set_dumpable(4, 0) != 0 {
+    return 1;
+}
+```
+
+**Exceptions.** Code that is quoted from another project stays as that project wrote it. A table whose rows are the
+definition, such as a `match` from each variant to its number, is the one place where the numbers stand.
+
+**Sources.** [Rattle guide, the program `cat` that it links for
+IO](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/cat/src/main.rt)
+[[1]](../SOURCES.md#ref-1); SEI CERT
+([DCL06-C](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/recommendations/declarations-and-initialization-dcl/dcl06-c))
+[[23]](../SOURCES.md#ref-23). Also in: Google style guides ([Go: Constant
+names](https://google.github.io/styleguide/go/decisions#constant-names)) [[41]](../SOURCES.md#ref-41). See also
+[NAME-LIMITS](#name-limits) and [NUM-READABLE](08-numbers.md#num-readable).
+
 <a id="name-type-params"></a>
 ### NAME-TYPE-PARAMS: Keep type parameters to one capital
 

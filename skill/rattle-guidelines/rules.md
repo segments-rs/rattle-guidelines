@@ -93,6 +93,7 @@ exceptions, is on that page under its name.
 + NAME-COUNT: End the name of a number of things in `_count`
 + NAME-RANGE: Say by the names whether the end belongs to the range
 + NAME-LIMITS: Name every limit
++ NAME-NUMBERS: Give a number that stands for something a name
 - NAME-TYPE-PARAMS: Keep type parameters to one capital
 + NAME-RESERVED: Avoid AnTT's reserved words for parameters
 ! NAME-NO-LIBRARY-NAMES: Don't import anything under a library's name
@@ -185,6 +186,7 @@ exceptions, is on that page under its name.
 + NUM-FLOAT-EQUALITY: Compare floats by a bound, or by their bits
 - NUM-LITERALS: Give a literal a type where the line doesn't show it
 ! NUM-NAT-IN-CLAUSES: Remember that a clause counts in natural numbers
+! NUM-READABLE: Write a constant in the form that a person can check
 - NUM-BYTE-ORDER: Build numbers from bytes in one way
 - NUM-COMPOUND: Use the compound assignment
 

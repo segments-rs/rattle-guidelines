@@ -24,11 +24,17 @@ Added after the first commit, on the same day:
 - `SEG-GIT-PROTECTED` (must, for segments-rs): every public repository has the rulesets "Default branch" and "Signed
   commits".
 - `TRUST-SIGNED-HISTORY` (may, for everyone): sign commits, and keep the main branch from being rewritten.
+- `NUM-READABLE` (must, for everyone): write a constant in the form that a person can check. Its bytes are made from
+  that form when the crate is built, or the build compares them with it, or a `// TODO: maybe` line says that nobody
+  has. `DOC-NO-LEFTOVERS` allows that one mark. The example crate `readable` has all three ways.
+- `NAME-NUMBERS` (should, for everyone): give a number that stands for something a name.
+- `SEG-CLI-NAMED-NUMBERS` (should, for segments-rs): `STDOUT`, `STDERR`, `EXIT_SUCCESS`, `EXIT_FAILURE`, `EXIT_USAGE`.
+- The examples no longer write bare descriptors, statuses and defaults.
 
 How far the examples were checked, with the image `dist.segments.rs/rattle:2026.12.25` and without Bazel, so as
 trials and not verdicts:
 
-- The four crates under `examples/`: their proofs check, by `examples/check.sh`.
+- The five crates under `examples/`: their proofs check, by `examples/check.sh`.
 - Code in the rules, counted by block or by group of blocks: about 180 passed the proof step inside small crates
   when the chapters were first checked, about 20 passed the check of contracts only, about 90 are copied from
   upstream's documents, and about 35 were seen to be refused as their rule says. The program on the page about
@@ -47,8 +53,8 @@ trials and not verdicts:
 
 How the sources are cited:
 
-- 66 references in `SOURCES.md`. Every rule names what it rests on, and 329 rules link at least one source to the
-  exact section. 219 rules also name other guides that say the same thing, under "Also in".
+- 66 references in `SOURCES.md`. Every rule names what it rests on, and 331 rules link at least one source to the
+  exact section. 220 rules also name other guides that say the same thing, under "Also in".
 - Links were checked when they were written. Nothing rechecks them.
 
 Not yet done:

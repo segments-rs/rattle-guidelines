@@ -450,6 +450,88 @@ fn gap(a: u32, b: u32) -> Option<u32>
 **Sources.** Rattle skill [[4]](../SOURCES.md#ref-4); AnTT skill [[5]](../SOURCES.md#ref-5); Rattle threat model
 [[3]](../SOURCES.md#ref-3).
 
+## Constants
+
+<a id="num-readable"></a>
+### NUM-READABLE: Write a constant in the form that a person can check
+
+**must** · check: tool · standing: decision
+
+Write a constant's value in the form in which its source gives it: text as text, an object identifier as
+`1.2.840.113549.1.1.11`, a date as a date. Where the code needs other bytes, a `const fn` makes them from that form
+when the crate is built. If that can't be done, the build compares the bytes with the written form. If that can't be
+done either, `// TODO: maybe` and the written form stand on the line above the bytes.
+
+Those are three ways, and the first that can be done is the one to take:
+
+1. Make the bytes from the written form, with a `const fn` that the compiler runs when it builds the crate.
+2. Keep the bytes, and have the build compare them with the written form: turn the form into bytes, or the bytes into
+   the form, or both.
+3. Keep the bytes, and write `// TODO: maybe` and the written form on the line above them. That line says that nobody
+   has checked the value.
+
+**Why.** Nobody can check `\x2a\x86\x24\x02\x01\x01\x01\x01\x02\x02\x01` by reading it. A comment that says what the
+bytes mean is as easy to get wrong as the bytes, and nothing notices when the two disagree. With the first way there
+is nothing to disagree: the written form is the only place where the value stands. With the second, a difference
+stops the build at the line of the check. The third gives no assurance. It is honest about that, and a search counts
+how much of it is left, which is a measure of the code that somebody can work down.
+
+The language has what the first two need. What the compiler computes for a constant is run when the crate is built,
+and a fault in that run, such as a failed `assert!`, is an error of the build. The `const fn` is proved like any other
+function, so it can't read outside its input. A crate whose constants take a byte string says `const_eval = True` in
+its rule. The example crate [`readable`](../examples/readable/src/lib.rt) has all three ways, and its `oid` is 42
+lines.
+
+**Do**
+
+```rattle
+// 1. Made from the written form. The length is part of the type, so a wrong one stops the build.
+/// DSTU 7564, Kupyna-256.
+pub const KUPYNA256: [u8; 11] = oid(b"1.2.804.2.1.1.1.1.2.2.1");
+
+// 2. Kept as it came, and compared with the written form when the crate is built.
+/// id-kp-timeStamping, as a capture of a certificate has it.
+pub const STAMPING: &[u8] = b"\x2b\x06\x01\x05\x05\x07\x03\x08";
+const STAMPING_IS_CHECKED: () = assert!(same(STAMPING, &oid::<8>(b"1.3.6.1.5.5.7.3.8")));
+
+// 3. Nothing here turns a date into seconds, so nothing checks this number.
+// TODO: maybe 2026-12-27 00:00:00 UTC
+pub const WRITTEN_AFTER: u64 = 1_798_329_600;
+```
+
+Text is the simplest case of the first way, since a byte string takes it as it is:
+
+```rattle
+pub const SUMMARY: &[u8] = b"### Not proved\n";
+```
+
+**Don't**
+
+```rattle
+// Accepted. The comment and the bytes can each be wrong, and nothing compares them.
+/// 1.2.804.2.1.1.1.1.2.1, Kupyna-256
+pub const KUPYNA256: &[u8] = b"\x06\x0b\x2a\x86\x24\x02\x01\x01\x01\x01\x02\x02\x01";
+
+pub const SUMMARY: &[u8] = b"\x23\x23\x23\x20\x4e\x6f\x74\x20\x70\x72\x6f\x76\x65\x64\x0a";
+```
+
+The comment in that example is wrong, by the way: after the tag and the length, the bytes are those of
+`1.2.804.2.1.1.1.1.2.2.1`.
+
+To count what is left of the third way:
+
+```sh
+grep -rn --include='*.rt' 'TODO: maybe' . | wc -l
+```
+
+**Exceptions.** A value whose source gives it in hexadecimal, such as a digest in a standard's test vectors, is in its
+written form already. Random bytes and keys have none. A constant that a script writes names the script, and the
+script holds the written form. A test's expected value may come from another program, as
+[TEST-INDEPENDENT-VALUES](16-tests.md#test-independent-values) asks: that is the second way.
+
+**Sources.** Rattle reference [[2]](../SOURCES.md#ref-2); segments-rs practice [[8]](../SOURCES.md#ref-8). See also
+[NAME-NUMBERS](04-names.md#name-numbers) and [DOC-NO-LEFTOVERS](05-docs.md#doc-no-leftovers).
+
 ## Consistency
 
 <a id="num-byte-order"></a>
