@@ -21602,7 +21602,7 @@
   },
   {
    "id": "SEG-GRPC-STATUS-SERVICE",
-   "title": "Say only true and harmless things in `rs.qed.status.v1.Status`",
+   "title": "Say only true and harmless things in `re.qed.status.v1.Status`",
    "level": "should",
    "check": "review",
    "standing": "decision",
@@ -21610,7 +21610,7 @@
    "area": "SEG-GRPC",
    "page": "segments/grpc.md",
    "link": "segments/grpc.md#seg-grpc-status-service",
-   "statement": "`rs.qed.status.v1.Status/Get` says what the server is, how long the host has run, how this connection stands, and which services there are. Each field is read from the program's state when the call comes, and none is a fixed text that can stop being true. It says nothing of other connections.",
+   "statement": "`re.qed.status.v1.Status/Get` says what the server is, how long the host has run, how this connection stands, and which services there are. Each field is read from the program's state when the call comes, and none is a fixed text that can stop being true. It says nothing of other connections.",
    "sources": [
     {
      "ref": 8,
@@ -21623,7 +21623,7 @@
    "see_also": [
     "SEC-ERROR-TELLS-LITTLE"
    ],
-   "summary": "`rs.qed.status.v1.Status/Get` says what the server is, how long the host has run, how this connection stands, and which services there are."
+   "summary": "`re.qed.status.v1.Status/Get` says what the server is, how long the host has run, how this connection stands, and which services there are."
   },
   {
    "id": "SEG-GRPC-SHUTDOWN",

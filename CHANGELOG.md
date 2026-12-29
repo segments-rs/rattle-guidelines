@@ -50,3 +50,10 @@ Changed on 28 December 2026:
 - For some hours on this day the rule also took a test in another file as a check, named by a line above the
   constant. That is gone: it left the reader at the constant with bytes alone.
 - The example crate `readable` has a reader, `reads_as_oid`, beside its maker `oid`.
+
+Changed on 29 December 2026:
+
+- The Protocol Buffers packages of segments-rs start with `re.qed`, and no longer with `rs.qed`. The pages say so, and
+  `SEG-PB-API-NAME` says what that means for Python. `SEG-GRPC-STATUS-SERVICE` has the new name in its title.
+- The recipes that call the public server use `rs.qed.status.v1.Status`, which it has answered to since its release of
+  this day, and their output is captured again. They change once a release has `re.qed`.

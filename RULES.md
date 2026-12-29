@@ -596,7 +596,7 @@ the rule, with its reason, examples and sources.
 - [SEG-GRPC-COMPRESSION](segments/grpc.md#seg-grpc-compression) (should): Messages aren't compressed.
 - [SEG-GRPC-HEALTH](segments/grpc.md#seg-grpc-health) (must): A server has `grpc.health.v1.Health`.
 - [SEG-GRPC-REFLECTION](segments/grpc.md#seg-grpc-reflection) (should): A public server has reflection, as `grpc.reflection.v1` and, for older tools, `v1alpha`.
-- [SEG-GRPC-STATUS-SERVICE](segments/grpc.md#seg-grpc-status-service) (should): `rs.qed.status.v1.Status/Get` says what the server is, how long the host has run, how this connection stands, and which services there are.
+- [SEG-GRPC-STATUS-SERVICE](segments/grpc.md#seg-grpc-status-service) (should): `re.qed.status.v1.Status/Get` says what the server is, how long the host has run, how this connection stands, and which services there are.
 - [SEG-GRPC-SHUTDOWN](segments/grpc.md#seg-grpc-shutdown) (should): A server that is to stop first says NOT_SERVING to those who watch its health, and sends GOAWAY.
 - [SEG-GRPC-TLS](segments/grpc.md#seg-grpc-tls) (must): A call to another machine goes over TLS, with the server's certificate checked, and with `h2` offered in the handshake.
 - [SEG-GRPC-ONE-CONNECTION](segments/grpc.md#seg-grpc-one-connection) (should): A program keeps its connection and makes one call after another on it.
@@ -886,7 +886,7 @@ the rule, with its reason, examples and sources.
 - [SEG-GRPC-SERVER-DEADLINE](segments/grpc.md#seg-grpc-server-deadline) (should): Stop work when the caller's time is up
 - [SEG-GRPC-SMALL](segments/grpc.md#seg-grpc-small) (should): Keep every message well under 4 MiB
 - [SEG-GRPC-HEALTH](segments/grpc.md#seg-grpc-health) (must): Answer the health check for every service, and for the server
-- [SEG-GRPC-STATUS-SERVICE](segments/grpc.md#seg-grpc-status-service) (should): Say only true and harmless things in `rs.qed.status.v1.Status`
+- [SEG-GRPC-STATUS-SERVICE](segments/grpc.md#seg-grpc-status-service) (should): Say only true and harmless things in `re.qed.status.v1.Status`
 - [SEG-GRPC-SHUTDOWN](segments/grpc.md#seg-grpc-shutdown) (should): Take no new calls, let the running ones end, then close
 - [SEG-CLI-NARROW](segments/programs.md#seg-cli-narrow) (should): Limit writing to descriptors 1 and 2
 - [SEG-CLI-PIN](segments/programs.md#seg-cli-pin) (should): Pin the guarantee of `main`

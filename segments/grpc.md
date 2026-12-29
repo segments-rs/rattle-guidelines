@@ -26,10 +26,10 @@ service Status {
 }
 ```
 
-The public server answers to it as `segments.rs.v1.Status/Get`, and the commands and their output below are as it
-answers. In the repository the service is `rs.qed.status.v1.Status` since 27 December 2026
+The public server answers to it as `rs.qed.status.v1.Status/Get`, and the commands and their output below are as it
+answered on 29 December 2026. In the repository the service is `re.qed.status.v1.Status` since that day
 ([SEG-PB-API-NAME](protobuf.md#seg-pb-api-name)), and the public server takes that name with its next release. The
-recipes change with it.
+recipes change with it. If a command here says that the server doesn't have the service, write `re.qed` for `rs.qed`.
 
 #### Call a method from the command line
 
@@ -71,13 +71,13 @@ $ grpcurl segments.rs:443 list
 grpc.health.v1.Health
 grpc.reflection.v1.ServerReflection
 grpc.reflection.v1alpha.ServerReflection
-segments.rs.v1.Status
-$ grpcurl segments.rs:443 describe segments.rs.v1.Status
-segments.rs.v1.Status is a service:
+rs.qed.status.v1.Status
+$ grpcurl segments.rs:443 describe rs.qed.status.v1.Status
+rs.qed.status.v1.Status is a service:
 service Status {
-  rpc Get ( .segments.rs.v1.StatusRequest ) returns ( .segments.rs.v1.StatusResponse );
+  rpc Get ( .rs.qed.status.v1.StatusRequest ) returns ( .rs.qed.status.v1.StatusResponse );
 }
-$ grpcurl segments.rs:443 describe segments.rs.v1.StatusResponse
+$ grpcurl segments.rs:443 describe rs.qed.status.v1.StatusResponse
 ```
 
 With `logios`, `list` shows the services, and the methods of one if you name it. `info` writes a definition as a
@@ -117,7 +117,7 @@ program has the socket, TLS and the clock.
        let call = Call {
            scheme: b"https",
            authority: b"segments.rs",
-           path: b"/segments.rs.v1.Status/Get",
+           path: b"/rs.qed.status.v1.Status/Get",
            timeout_ms: Some(5000),
            agent: b"example/1",
            metadata: &[],
@@ -338,7 +338,7 @@ $ grpcurl -max-time 5 -d '{"service": "grpc.health.v1.Health"}' segments.rs:443 
 {
   "status": "SERVING"
 }
-$ grpcurl -max-time 5 segments.rs:443 segments.rs.v1.Status/Get
+$ grpcurl -max-time 5 segments.rs:443 rs.qed.status.v1.Status/Get
 ```
 
 The last one prints the fields of `StatusResponse` as JSON, with the list `services`. A name that the server doesn't
@@ -510,9 +510,9 @@ that is already sent. For anything else, make a new package, such as `shop.v2`, 
 
 **Why.** The package and both names are the path of the call, so a renamed method is UNIMPLEMENTED for every client
 that is out there. A new field that a client doesn't send must leave all as it was. The status service has been renamed
-twice, from `rattle.web.v1.Status` to `segments.rs.v1.Status` and then to `rs.qed.status.v1.Status`, and each time
-the calls to the old name fail from the release that has the new one. What may change inside a message is in
-[Protocol Buffers](protobuf.md).
+three times, from `rattle.web.v1.Status` to `segments.rs.v1.Status`, then to `rs.qed.status.v1.Status` and to
+`re.qed.status.v1.Status`, and each time the calls to the old name fail from the release that has the new one. What may
+change inside a message is in [Protocol Buffers](protobuf.md).
 
 **Do**
 
@@ -1250,11 +1250,11 @@ reflection](https://github.com/grpc/grpc/blob/master/doc/server-reflection.md#me
 [[58]](../SOURCES.md#ref-58).
 
 <a id="seg-grpc-status-service"></a>
-### SEG-GRPC-STATUS-SERVICE: Say only true and harmless things in `rs.qed.status.v1.Status`
+### SEG-GRPC-STATUS-SERVICE: Say only true and harmless things in `re.qed.status.v1.Status`
 
 **should** · check: review · standing: decision
 
-`rs.qed.status.v1.Status/Get` says what the server is, how long the host has run, how this connection stands, and
+`re.qed.status.v1.Status/Get` says what the server is, how long the host has run, how this connection stands, and
 which services there are. Each field is read from the program's state when the call comes, and none is a fixed text that can
 stop being true. It says nothing of other connections.
 

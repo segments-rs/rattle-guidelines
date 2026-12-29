@@ -424,8 +424,8 @@ without a version, such as `hello`. That is fine for a page to read, not for a m
 **Do**
 
 ```proto
-// proto/rs/qed/regex/v1/regex.proto
-package rs.qed.regex.v1;
+// proto/re/qed/regex/v1/regex.proto
+package re.qed.regex.v1;
 ```
 
 **Don't**
@@ -459,16 +459,21 @@ they differ where it has several. What Google calls a service name is something 
 reached at, and it is no part of a package.
 
 Of the project's seven packages of its own, five had all three parts on 27 December 2026. `segments.rs.v1`, of the
-status service, had no API, and `rexec.v1` had no owner. The owner decided that day that all of them start with
-`rs.qed`, and that the status service's package is `rs.qed.status.v1`, and the files were renamed the same day.
-The public server takes the new names with its next release. `rs.qed` is a domain name written backwards.
-Protobuf's style guide keeps that form for `java_package`, and starts a package with the project's name as a plain
-word.
+status service, had no API, and `rexec.v1` had no owner. The owner decided that day that all of them have the three
+parts, with `rs.qed` for the owner, and on 29 December that it is `re.qed`. So the status service's package is
+`re.qed.status.v1`. The public server takes the new names with its next release. `re.qed` is a domain name written
+backwards. Protobuf's style guide keeps that form for `java_package`, and starts a package with the project's name as a
+plain word.
+
+The first part of a package is also a folder, and `protoc` makes Python's module names from the folders. Python has a
+module `re` of its own, so the code that `protoc --python_out` writes for these files can't be imported. The owner
+took that into account. A Python client can load the messages at run time, from the server's reflection or from what
+`protoc --descriptor_set_out` writes.
 
 **Do**
 
 ```proto
-package rs.qed.status.v1;
+package re.qed.status.v1;
 
 service Status {
   rpc Get(StatusRequest) returns (StatusResponse);
@@ -479,7 +484,7 @@ service Status {
 
 ```proto
 // Accepted by protoc and by gRPC. The next service has to share this package and its version.
-package rs.qed.v1;
+package re.qed.v1;
 ```
 
 **Exceptions.** An example on a page belongs to nobody and may leave the owner out, as `shop.v1` does here. A copy of
@@ -510,13 +515,13 @@ in its name, only to keep two crates apart.
 **Do**
 
 ```text
-proto/rs/qed/status/v1/status.proto   status_pb
+proto/re/qed/status/v1/status.proto   status_pb
 ```
 
 **Don't**
 
 ```text
-proto/rs/qed/status/v1/v1.proto       v1_pb
+proto/re/qed/status/v1/v1.proto       v1_pb
 ```
 
 **Sources.** segments-rs practice [[8]](../SOURCES.md#ref-8); [Protocol Buffers, File
@@ -570,7 +575,7 @@ for a service with its messages. Here 10 of the 13 files hold several messages t
 **Do**
 
 ```proto
-import "rs/qed/cli/v1/rpc_status.proto";
+import "re/qed/cli/v1/rpc_status.proto";
 ```
 
 **Exceptions.** A copy of another project's file keeps that project's package and is changed in nothing. A new major
@@ -1064,7 +1069,7 @@ crate.
 **Do**
 
 ```sh
-tools/protoc/generate.sh gen proto rs/qed/status/v1/status.proto
+tools/protoc/generate.sh gen proto re/qed/status/v1/status.proto
 ```
 
 **Sources.** segments-rs practice [[8]](../SOURCES.md#ref-8). See also
