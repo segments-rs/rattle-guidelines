@@ -126,6 +126,7 @@ exceptions, is on that page under its name.
 + DOC-UNSAFE: Give each `unsafe` block its reason
 - DOC-PROOF: Comment a proof only for its idea
 ! DOC-NO-LEFTOVERS: Commit no leftovers
+! DOC-TODO-ID: Give every `TODO` an identifier
 + DOC-GENERATED: Mark generated files
 + DOC-TEXT-STYLE: Write plain, short sentences
 + DOC-PLACEHOLDERS: Explain each placeholder of a command

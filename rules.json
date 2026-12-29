@@ -490,6 +490,7 @@
     "DOC-UNSAFE",
     "DOC-PROOF",
     "DOC-NO-LEFTOVERS",
+    "DOC-TODO-ID",
     "DOC-GENERATED",
     "DOC-TEXT-STYLE",
     "DOC-PLACEHOLDERS",
@@ -5696,7 +5697,7 @@
    "area": "DOC",
    "page": "guide/05-docs.md",
    "link": "guide/05-docs.md#doc-no-leftovers",
-   "statement": "Commit no `TODO` or `FIXME`, no code that is commented out, and no `/* */` comments. Write open work where the project keeps it, and what the crate can't do yet in its `//!` text.",
+   "statement": "Commit no code that is commented out, no `/* */` comments, and no note of open work that names nothing. Write open work where the project keeps it, and what the crate can't do yet in its `//!` text. A line that is known to fall short may carry a mark, in the one form that [DOC-TODO-ID](#doc-todo-id) gives.",
    "sources": [
     {
      "ref": 9,
@@ -5732,7 +5733,38 @@
     }
    ],
    "see_also": [],
-   "summary": "Commit no `TODO` or `FIXME`, no code that is commented out, and no `/* */` comments."
+   "summary": "Commit no code that is commented out, no `/* */` comments, and no note of open work that names nothing."
+  },
+  {
+   "id": "DOC-TODO-ID",
+   "title": "Give every `TODO` an identifier",
+   "level": "must",
+   "check": "tool",
+   "standing": "decision",
+   "scope": "language",
+   "area": "DOC",
+   "page": "guide/05-docs.md",
+   "link": "guide/05-docs.md#doc-todo-id",
+   "statement": "Write a mark of open work only as `// TODO(ID): text`, where `ID` is a rule, an issue, or an identifier that the project lists. The word is always `TODO`, the brackets are never left out, and the mark stands on the line above what it is about.",
+   "sources": [
+    {
+     "ref": 41,
+     "name": "Google style guides",
+     "cited": "Google style guides, C++: TODO Comments",
+     "links": [
+      "https://google.github.io/styleguide/cppguide.html#TODO_Comments"
+     ]
+    },
+    {
+     "ref": 8,
+     "name": "segments-rs practice",
+     "cited": "segments-rs practice",
+     "links": []
+    }
+   ],
+   "also_in": [],
+   "see_also": [],
+   "summary": "Write a mark of open work only as `// TODO(ID): text`, where `ID` is a rule, an issue, or an identifier that the project lists."
   },
   {
    "id": "DOC-GENERATED",

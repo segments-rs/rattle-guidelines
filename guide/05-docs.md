@@ -564,21 +564,20 @@ practice [[8]](../SOURCES.md#ref-8).
 
 **must** · check: tool · standing: practice
 
-Commit no `TODO` or `FIXME`, no code that is commented out, and no `/* */` comments. Write open work where the project keeps it,
-and what the crate can't do yet in its `//!` text.
+Commit no code that is commented out, no `/* */` comments, and no note of open work that names nothing. Write open
+work where the project keeps it, and what the crate can't do yet in its `//!` text. A line that is known to fall short
+may carry a mark, in the one form that [DOC-TODO-ID](#doc-todo-id) gives.
 
-**Why.** A note in the code has no owner, and a reader can't tell whether it still holds. Old code is in the history.
-`/* */` hides whole blocks, so a reader of one line can't see that it is dead. The segments-rs code has none of the
-three. Other guides allow marks with rules: Ruby's has [five](https://rubystyle.guide/#annotate-keywords), and
-Google's wants a [`TODO` with a link to its issue](https://google.github.io/styleguide/cppguide.html#TODO_Comments).
-Such a mark is only as good as the issue, so write the issue and leave out the mark. Google's guide for C++ and Go's
-also allow block comments.
+**Why.** A note that names nothing has no owner, and a reader can't tell whether it still holds. Old code is in the
+history. `/* */` hides whole blocks, so a reader of one line can't see that it is dead. The segments-rs code has none
+of the three. Google's guide for C++ and Go's allow block comments.
 
 **Do**
 
 ```sh
-# Finds the marks and the block comments. Code that is commented out takes a reader.
-grep -rnE --include='*.rt' --include='*.antt' '^ *(//|--).*(TODO|FIXME)|^ */\*' . | grep -v 'TODO(NUM-READABLE): maybe '
+# Finds the block comments, and the marks that aren't in the form. Code that is commented out takes a reader.
+grep -rnE --include='*.rt' --include='*.antt' '^ *(//|--).*(TODO|FIXME)|^ */\*' . |
+    grep -vE ':[0-9]+: *(//|--) TODO\([^() ]+\): [^ ]'
 ```
 
 **Don't**
@@ -588,16 +587,101 @@ grep -rnE --include='*.rt' --include='*.antt' '^ *(//|--).*(TODO|FIXME)|^ */\*' 
 // let key = shorten(key);
 ```
 
-**Exceptions.** One mark is asked for: `// TODO(NUM-READABLE): maybe` and a written form, above a constant that
-nothing checks yet ([NUM-READABLE](08-numbers.md#num-readable)). The name in brackets is the rule that the line falls
-short of. It isn't a note of work to do somewhere else. It says of this one line that it may be wrong, it has the value
-that the line is meant to have, and it goes when the build checks that.
-
 **Sources.** [Rust Style Guide, Comments](https://doc.rust-lang.org/nightly/style-guide/index.html#comments)
 [[9]](../SOURCES.md#ref-9); [Rust documentation, compiler developer guide:
 Conventions](https://rustc-dev-guide.rust-lang.org/conventions.html) [[11]](../SOURCES.md#ref-11); segments-rs
 practice [[8]](../SOURCES.md#ref-8). Also in: [Ruby Style Guide, RD (Block)
 Comments](https://rubystyle.guide/#no-block-comments) [[40]](../SOURCES.md#ref-40).
+
+<a id="doc-todo-id"></a>
+### DOC-TODO-ID: Give every `TODO` an identifier
+
+**must** · check: tool · standing: decision
+
+Write a mark of open work only as `// TODO(ID): text`, where `ID` is a rule, an issue, or an identifier that the
+project lists. The word is always `TODO`, the brackets are never left out, and the mark stands on the line above what
+it is about.
+
+| `ID` | Written as | The mark says |
+|---|---|---|
+| A rule of this guide or of the project | Its name: `NUM-READABLE` | This line doesn't do yet what the rule asks |
+| An issue | `#412`, or `owner/name#412` for another repository | This line is part of that issue's work |
+| An identifier from the project's list | As the list has it: `OPENPGP-V6` | This line belongs to that piece of work |
+
+- The project's list is one file in the repository. For each identifier it says what the work is and where it is
+  written down. An identifier that is no rule, no issue and not on the list names nothing.
+- The identifier has no space and no bracket in it, so one pattern finds every mark.
+- After the colon come a few words on what this line lacks. A rule may fix those words, as
+  [NUM-READABLE](08-numbers.md#num-readable) does with `maybe` and the written form.
+- The mark is a plain comment, `//` in Rattle and `--` in AnTT. `///` and `//!` text is published with the item, and a
+  mark is for the people who work on the code.
+- A person's name is no identifier.
+- The change that does the work takes the mark out. An issue isn't closed, and an entry isn't taken off the list,
+  while a mark still names it.
+
+**Why.** A mark with an identifier belongs to a group. One search counts each group, somebody can take a group and
+work it down, and the counts are a measure of the code that a project can watch. A mark that names nothing has no
+owner: nobody can tell what it waits for, or whether it still holds.
+
+The mark and the place that it names do different work. The rule, the issue or the list says what is to be done, and
+when it is done. The mark says where. Without it, a reader of the line doesn't learn that the line is known to fall
+short, and a reader of the issue has to find the lines again.
+
+The sources split here. Ruby's guide has [five words](https://rubystyle.guide/#annotate-keywords), one for each kind
+of work, and no identifier. Google's wants a [`TODO` with a link to its
+issue](https://google.github.io/styleguide/cppguide.html#TODO_Comments). This guide takes one word, since the
+identifier says the kind of work better than a second word can. It takes a rule's name beside an issue, since a line
+that doesn't meet a rule yet needs no issue to say what is missing. A person's name groups the marks by who wrote the
+line, and that person may be gone when somebody acts on them.
+
+A mark doesn't make a line right. A line that names a `must` rule still breaks it, unless the rule gives the mark as
+one of its own ways, as NUM-READABLE does. Whether such a line may land is for the reviewer. The mark makes sure that
+the line is seen and counted.
+
+**Do**
+
+```rattle
+// TODO(NUM-READABLE): maybe 2026-12-27 00:00:00 UTC
+pub const WRITTEN_AFTER: u64 = 1_798_329_600;
+
+// TODO(#412): takes keys of up to 64 bytes only
+pub const KEY_MOST: usize = 64;
+```
+
+A project's list, in a file that its README names:
+
+```text
+| Identifier | The work | Written down in |
+|---|---|---|
+| OPENPGP-V6 | Keys and signatures of version 6 | plans/openpgp.md |
+```
+
+```sh
+# Every mark that isn't in the form. No output means that the form holds everywhere.
+grep -rnE --include='*.rt' --include='*.antt' '(//|--).*(TODO|FIXME)' . |
+    grep -vE ':[0-9]+: *(//|--) TODO\([^() ]+\): [^ ]'
+
+# The marks by identifier, the largest group first. A reviewer checks that each identifier exists.
+grep -rhoE --include='*.rt' --include='*.antt' '(//|--) TODO\([^() ]+\): ' . |
+    sed -E 's/.*TODO\(([^)]*)\).*/\1/' | sort | uniq -c | sort -rn
+```
+
+**Don't**
+
+```rattle
+// The build accepts all five: no identifier, another word, a person, no colon, and a mark in an item's own text.
+// The first search finds four of them. The person's name takes a reviewer.
+// TODO: handle longer keys
+// FIXME(#412): longer keys
+// TODO(maria): ask about longer keys
+// TODO(#412) longer keys
+/// TODO(#412): takes keys of up to 64 bytes only
+pub const KEY_MOST: usize = 64;
+```
+
+**Sources.** [Google style guides, C++: TODO
+Comments](https://google.github.io/styleguide/cppguide.html#TODO_Comments) [[41]](../SOURCES.md#ref-41); segments-rs
+practice [[8]](../SOURCES.md#ref-8).
 
 <a id="doc-generated"></a>
 ### DOC-GENERATED: Mark generated files

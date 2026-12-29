@@ -35,6 +35,12 @@ Added after the first commit, on the same day:
 
 Changed on 28 December 2026:
 
+- New: `DOC-TODO-ID` (must, for everyone): a mark of open work is written only as `// TODO(ID): text`, where `ID`
+  is a rule, an issue, or an identifier that the project lists. So a search counts the marks by group, and somebody
+  can take a group and work it down. A project that followed `DOC-NO-LEFTOVERS` as it was has no mark, and the new
+  rule asks nothing more of it.
+- `DOC-NO-LEFTOVERS` no longer forbids every `TODO`. It forbids the note that names nothing, and leaves the form of
+  a mark to `DOC-TODO-ID`. `CONFLICTS.md` has the side now taken on `TODO`.
 - `NUM-READABLE`: a constant's check is made in both directions, the written form into bytes and the bytes back into
   the form, by two functions that share no code. A maker reads its own result back before it returns it. The written
   form always stands beside the bytes: in the initializer, in the check, or in the line above.

@@ -470,7 +470,8 @@ Those are three ways, and the first that can be done is the one to take:
 2. Keep the bytes, and have the build compare them with the written form in both directions: the form made into
    bytes, and the bytes read back as the form.
 3. Keep the bytes, and write `// TODO(NUM-READABLE): maybe` and the written form on the line above them. That line
-   says that nothing checks the value yet, and what the value is meant to be. The name in brackets is this rule's.
+   says that nothing checks the value yet, and what the value is meant to be. The name in brackets is this rule's,
+   as [DOC-TODO-ID](05-docs.md#doc-todo-id) asks of every mark.
 
 **Why.** Nobody can check `\x2a\x86\x24\x02\x01\x01\x01\x01\x02\x02\x01` by reading it. A comment that says what the
 bytes mean is as easy to get wrong as the bytes, and nothing notices when the two disagree. With the first way there

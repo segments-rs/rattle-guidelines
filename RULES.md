@@ -7,7 +7,7 @@ Rattle guidelines 2026.12.27-draft. This page is written by `tools/index.py` fro
 `segments/`: don't edit it. Each line is a rule's name, its level, and its first sentence. The name links to
 the rule, with its reason, examples and sources.
 
-605 rules: 186 must, 374 should, 45 may.
+606 rules: 187 must, 374 should, 45 may.
 
 ## The language
 
@@ -129,7 +129,8 @@ the rule, with its reason, examples and sources.
 - [DOC-CITE](guide/05-docs.md#doc-cite) (should): Cite a standard in one form, its number and then the word "section": `RFC 9110 section 5.1`, `FIPS 186-5 section 6.4`, `NIST SP 800-38D section 7`.
 - [DOC-UNSAFE](guide/05-docs.md#doc-unsafe) (should): Put a comment above each `unsafe` block that says why it is sound, or keep the block in one small function whose contract says so.
 - [DOC-PROOF](guide/05-docs.md#doc-proof) (may): Give a proof a comment where its idea isn't obvious: one line that says the idea, such as "By induction on the list; the step is `append_assoc`".
-- [DOC-NO-LEFTOVERS](guide/05-docs.md#doc-no-leftovers) (must): Commit no `TODO` or `FIXME`, no code that is commented out, and no `/* */` comments.
+- [DOC-NO-LEFTOVERS](guide/05-docs.md#doc-no-leftovers) (must): Commit no code that is commented out, no `/* */` comments, and no note of open work that names nothing.
+- [DOC-TODO-ID](guide/05-docs.md#doc-todo-id) (must): Write a mark of open work only as `// TODO(ID): text`, where `ID` is a rule, an issue, or an identifier that the project lists.
 - [DOC-GENERATED](guide/05-docs.md#doc-generated) (should): A generated file says in its first lines what made it, from what, and that it isn't edited by hand.
 - [DOC-TEXT-STYLE](guide/05-docs.md#doc-text-style) (should): Write full sentences in plain words, one idea in each.
 - [DOC-PLACEHOLDERS](guide/05-docs.md#doc-placeholders) (should): Write a placeholder in capitals and name it for the thing that it stands for: `KEY_FILE`, never `YOUR_FILE` or `xxx`.
@@ -704,7 +705,7 @@ the rule, with its reason, examples and sources.
 
 ## Decisions
 
-212 rules. Where sources or code disagreed, and the guide picked a side. Read these first when you review the guide.
+213 rules. Where sources or code disagreed, and the guide picked a side. Read these first when you review the guide.
 
 - [PRIN-PROVE-NOT-HOPE](guide/01-principles.md#prin-prove-not-hope) (should): Where a proof can settle it, ask for the proof
 - [PRIN-ORDER](guide/01-principles.md#prin-order) (should): When two rules pull apart, decide in this order
@@ -755,6 +756,7 @@ the rule, with its reason, examples and sources.
 - [DOC-FIX-THE-CODE](guide/05-docs.md#doc-fix-the-code) (should): Change a name instead of explaining it
 - [DOC-CITE](guide/05-docs.md#doc-cite) (should): Cite a standard by number and section
 - [DOC-UNSAFE](guide/05-docs.md#doc-unsafe) (should): Give each `unsafe` block its reason
+- [DOC-TODO-ID](guide/05-docs.md#doc-todo-id) (must): Give every `TODO` an identifier
 - [DOC-PLACEHOLDERS](guide/05-docs.md#doc-placeholders) (should): Explain each placeholder of a command
 - [DOC-COMMAND-RUNS-AS-SHOWN](guide/05-docs.md#doc-command-runs-as-shown) (should): Show commands that run as they stand
 - [API-CONTRACT-IS-INTERFACE](guide/06-api.md#api-contract-is-interface) (must): Count the clauses and specs as interface
