@@ -267,28 +267,35 @@ the other tool doesn't settle is done as here.
 **should** · check: review · standing: decision
 
 A program writes `STDIN`, `STDOUT` and `STDERR` for the descriptors 0, 1 and 2, and `EXIT_SUCCESS`, `EXIT_FAILURE` and
-`EXIT_USAGE` for the statuses 0, 1 and 2. It defines the ones that it uses at its top, by these names, until a crate
-has them.
+`EXIT_USAGE` for the statuses 0, 1 and 2. It takes these names from the crate `program` (`cli/program`) and doesn't
+define them itself.
 
 **Why.** This is [NAME-NUMBERS](../guide/04-names.md#name-numbers) for the two kinds of number that every program
-has. `write_all(2, text)` and `return 2` use one number for two different things. Nothing shares such names today. Of
-the project's 104 programs, 36 write to standard error as `write_all(2, text)` or the like. Their `main.rt` files have
-`return 1` 289 times, `return 2` 159 times and `return 0` 120 times. One library, `dnsclient`, has `STDOUT` and
-`STDERR` for itself. The first two names of the statuses are C's. `USAGE` is the word of BSD's `sysexits` for a wrong
-command line, though not its number, which is 64 ([SEG-CLI-STATUS](#seg-cli-status)). A program with more statuses
-names those as well ([SEG-CLI-MORE-STATUSES](#seg-cli-more-statuses)).
+has. `write_all(2, text)` and `return 2` use one number for two different things. On 27 December 2026 nothing shared
+such names. Of the project's 104 programs, 36 wrote to standard error as `write_all(2, text)` or the like. Their
+`main.rt` files had `return 1` 289 times, `return 2` 159 times and `return 0` 120 times. One library, `dnsclient`, had
+`STDOUT` and `STDERR` for itself.
+
+The crate [`program`](https://segments.rs/s/program) has the six names and nothing else: the descriptors as `u32`,
+which `write_all` takes, and the statuses as `u8`, which `main` returns. So each number is written once for all
+programs. The first two names of the statuses are C's. `USAGE` is the word of BSD's `sysexits` for a wrong command
+line, though not its number, which is 64 ([SEG-CLI-STATUS](#seg-cli-status)). The crate has no further statuses, so a
+program with more of them names those itself ([SEG-CLI-MORE-STATUSES](#seg-cli-more-statuses)).
 
 **Do**
 
 ```rattle
-/// The descriptors that the program starts with.
-const STDOUT: u32 = 1;
-const STDERR: u32 = 2;
+use program::{EXIT_USAGE, STDERR};
 
-/// What `main` returns: it did what was asked, something failed, or the command line is wrong.
-const EXIT_SUCCESS: u8 = 0;
-const EXIT_FAILURE: u8 = 1;
-const EXIT_USAGE: u8 = 2;
+let _ = write_all(STDERR, &line.bytes);
+return EXIT_USAGE;
+```
+
+In the project's repository the crate is `//cli/program` in the `deps` of the rule. Elsewhere it is
+`@program//:program`, with this line in `MODULE.bazel`:
+
+```starlark
+bazel_dep(name = "segments.program", version = "0.1.0", repo_name = "program")
 ```
 
 **Don't**

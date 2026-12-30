@@ -26,10 +26,8 @@ service Status {
 }
 ```
 
-The public server answers to it as `rs.qed.status.v1.Status/Get`, and the commands and their output below are as it
-answered on 29 December 2026. In the repository the service is `re.qed.status.v1.Status` since that day
-([SEG-PB-API-NAME](protobuf.md#seg-pb-api-name)), and the public server takes that name with its next release. The
-recipes change with it. If a command here says that the server doesn't have the service, write `re.qed` for `rs.qed`.
+The public server answers to it as `re.qed.status.v1.Status/Get`, and the commands and their output below are as it
+answered on 30 December 2026. [SEG-PB-API-NAME](protobuf.md#seg-pb-api-name) says what the parts of that name are.
 
 #### Call a method from the command line
 
@@ -71,13 +69,24 @@ $ grpcurl segments.rs:443 list
 grpc.health.v1.Health
 grpc.reflection.v1.ServerReflection
 grpc.reflection.v1alpha.ServerReflection
-rs.qed.status.v1.Status
-$ grpcurl segments.rs:443 describe rs.qed.status.v1.Status
-rs.qed.status.v1.Status is a service:
+re.qed.status.v1.Status
+$ grpcurl segments.rs:443 describe re.qed.status.v1.Status
+re.qed.status.v1.Status is a service:
 service Status {
-  rpc Get ( .rs.qed.status.v1.StatusRequest ) returns ( .rs.qed.status.v1.StatusResponse );
+  rpc Get ( .re.qed.status.v1.StatusRequest ) returns ( .re.qed.status.v1.StatusResponse );
 }
-$ grpcurl segments.rs:443 describe rs.qed.status.v1.StatusResponse
+$ grpcurl segments.rs:443 describe re.qed.status.v1.StatusResponse
+re.qed.status.v1.StatusResponse is a message:
+message StatusResponse {
+  string software = 1;
+  int64 now_unix_ms = 2;
+  uint64 host_uptime_s = 3;
+  uint64 connection_age_ms = 4;
+  uint64 calls_on_connection = 5;
+  string protocol = 6;
+  string tls = 7;
+  repeated string services = 8;
+}
 ```
 
 With `logios`, `list` shows the services, and the methods of one if you name it. `info` writes a definition as a
@@ -117,7 +126,7 @@ program has the socket, TLS and the clock.
        let call = Call {
            scheme: b"https",
            authority: b"segments.rs",
-           path: b"/rs.qed.status.v1.Status/Get",
+           path: b"/re.qed.status.v1.Status/Get",
            timeout_ms: Some(5000),
            agent: b"example/1",
            metadata: &[],
@@ -338,11 +347,27 @@ $ grpcurl -max-time 5 -d '{"service": "grpc.health.v1.Health"}' segments.rs:443 
 {
   "status": "SERVING"
 }
-$ grpcurl -max-time 5 segments.rs:443 rs.qed.status.v1.Status/Get
+$ grpcurl -max-time 5 segments.rs:443 re.qed.status.v1.Status/Get
+{
+  "software": "segments-rs",
+  "nowUnixMs": "1798603093145",
+  "hostUptimeS": "5529828",
+  "connectionAgeMs": "18",
+  "callsOnConnection": "2",
+  "protocol": "h2",
+  "tls": "TLS 1.3, TLS_CHACHA20_POLY1305_SHA256, X25519MLKEM768",
+  "services": [
+    "grpc.health.v1.Health",
+    "re.qed.status.v1.Status",
+    "grpc.reflection.v1.ServerReflection",
+    "grpc.reflection.v1alpha.ServerReflection"
+  ]
+}
 ```
 
-The last one prints the fields of `StatusResponse` as JSON, with the list `services`. A name that the server doesn't
-have ends the call with NOT_FOUND. A script takes only SERVING for healthy, and no answer in time for unhealthy.
+The last one prints the fields of `StatusResponse` as JSON, with the list `services`. Its numbers differ at each call,
+and they are in quotes because protobuf's JSON writes 64-bit numbers so. A name that the server doesn't have ends a
+health check with NOT_FOUND. A script takes only SERVING for healthy, and no answer in time for unhealthy.
 
 ## Defining a service
 
@@ -805,9 +830,10 @@ where it fits.
 **Why.** The code is coarse and the words may change, so neither is enough for a program that has to decide. The
 details are messages in a `google.rpc.Status`, which goes into the trailer `grpc-status-details-bin` in base64, with
 the same code as `grpc-status`. All ten types of `error_details.proto` have generated code in
-`google_rpc_error_details_pb`, and the status in `google_rpc_status_pb`; these crates are made and tested, but not
-published yet. `grpc_call` gives a client the details, and drops them if their code is another one. No server here
-sends any yet, and `grpc::trailers` has no place for them, so a server adds the header with `hpack::encode`.
+[`google_rpc_error_details_pb`](https://segments.rs/s/google_rpc_error_details_pb), and the status in
+[`google_rpc_status_pb`](https://segments.rs/s/google_rpc_status_pb). `grpc_call` gives a client the details, and
+drops them if their code is another one. No server here sends any yet, and `grpc::trailers` has no place for them, so
+a server adds the header with `hpack::encode`.
 
 **Do**
 

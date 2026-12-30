@@ -494,6 +494,13 @@ function, so it can't read outside its input. A crate whose constants take a byt
 its rule. The example crate [`readable`](../examples/readable/src/lib.rt) has the three ways. Its maker `oid` is
 43 lines and its reader `reads_as_oid` is 53, and they share no code.
 
+The published crate [`readable`](https://segments.rs/s/readable) has more of them. For the first way it has `oid` and
+`oid_element` for an object identifier, without and with its tag and length, `hex` for a long number in the groups in
+which its standard prints it, and `printable_name` for the name of a certificate's subject or issuer. Each reads its own
+result back. For the second way it has `same`, `reads_as_oid`, `reads_as_hex` and `reads_as_name`. It has nothing for a
+date or for a key's fingerprint. It is the segments-rs project's own (`codec/readable`), under the PolyForm Small
+Business License 1.0.0. The example crate is under Apache-2.0, so it can be copied where that license doesn't fit.
+
 **Do**
 
 ```rattle

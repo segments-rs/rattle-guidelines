@@ -22396,7 +22396,7 @@
    "area": "SEG-CLI",
    "page": "segments/programs.md",
    "link": "segments/programs.md#seg-cli-named-numbers",
-   "statement": "A program writes `STDIN`, `STDOUT` and `STDERR` for the descriptors 0, 1 and 2, and `EXIT_SUCCESS`, `EXIT_FAILURE` and `EXIT_USAGE` for the statuses 0, 1 and 2. It defines the ones that it uses at its top, by these names, until a crate has them.",
+   "statement": "A program writes `STDIN`, `STDOUT` and `STDERR` for the descriptors 0, 1 and 2, and `EXIT_SUCCESS`, `EXIT_FAILURE` and `EXIT_USAGE` for the statuses 0, 1 and 2. It takes these names from the crate `program` (`cli/program`) and doesn't define them itself.",
    "sources": [
     {
      "ref": 8,

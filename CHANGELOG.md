@@ -57,3 +57,14 @@ Changed on 29 December 2026:
   `SEG-PB-API-NAME` says what that means for Python. `SEG-GRPC-STATUS-SERVICE` has the new name in its title.
 - The recipes that call the public server use `rs.qed.status.v1.Status`, which it has answered to since its release of
   this day, and their output is captured again. They change once a release has `re.qed`.
+
+Changed on 30 December 2026:
+
+- The recipes that call the public server use `re.qed.status.v1.Status`. The server has answered to it since its release
+  of this day, and no longer to `rs.qed.status.v1.Status`. Their output is captured again, and the two commands that
+  stood without theirs have it now.
+- `SEG-CLI-NAMED-NUMBERS`: a program takes the six names from the crate `program`, which is published, and no longer
+  defines them itself. The program on the page about arguments does so too.
+- `NUM-READABLE` names the published crate `readable`, and says what it has and what it lacks.
+- The pages on Protocol Buffers and gRPC no longer say that `protobuf_json` and the crates of Google's types are
+  unpublished, or that the published `txtpb` takes no `.proto` file and no JSON.

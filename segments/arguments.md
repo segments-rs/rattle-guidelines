@@ -30,6 +30,7 @@ rattle_binary(
     deps = [
         "//cli/args",
         "//cli/files",
+        "//cli/program",
         "//cli/text",
         "@rattle//library/std",
     ],
@@ -53,16 +54,8 @@ rattle_binary(
 
 use args::{Check, Command, NoCustom, Opt, Positional, Problem, Takes};
 use files::{read_input, write_all};
+use program::{EXIT_FAILURE, EXIT_SUCCESS, EXIT_USAGE, STDERR, STDOUT};
 use text::Text;
-
-/// The descriptors that the program starts with.
-const STDOUT: u32 = 1;
-const STDERR: u32 = 2;
-
-/// What `main` returns: it did what was asked, something failed, or the command line is wrong.
-const EXIT_SUCCESS: u8 = 0;
-const EXIT_FAILURE: u8 = 1;
-const EXIT_USAGE: u8 = 2;
 
 /// The fewest bytes of a word that counts, if `--least` gives no other number.
 const SHORTEST_WORD: u64 = 1;

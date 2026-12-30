@@ -40,5 +40,6 @@ Most code in the rules is a fragment: a signature with its clauses, or a few lin
 from upstream's documents where one fits. The others were run through the same steps inside small crates while the
 guide was written, and corrected where the toolchain refused them. Those crates aren't kept here, so nothing
 rechecks the fragments when the language changes. [CHANGELOG.md](../CHANGELOG.md) says how far each edition was
-checked. The program on [the page about arguments](../segments/arguments.md) was proved the same way against the
-real `args` and `files` crates, which this repository doesn't carry.
+checked. The program on [the page about arguments](../segments/arguments.md) needs crates that this repository doesn't
+carry. On 30 December 2026 it was built as it stands on the page, with `bazel build` beside the project's own `args`,
+`files`, `program` and `text`, and its verdict is that it is proved.

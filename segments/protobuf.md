@@ -11,9 +11,8 @@ never read outside their input is proved. That their bytes mean what protobuf sa
 and Go: [the table near the end](#what-is-proved-and-what-isnt) says which is which.
 
 The page starts with recipes, and the rules follow. Services, calls and statuses are in [gRPC](grpc.md). The counts
-are from a survey of the project's own 13 `.proto` files on 27 December 2026, without the ones copied from Google. On
-that day `protobuf_json` and the Google types other than `Timestamp`, `Duration` and `Any` were in the project's
-repository and not yet on https://segments.rs.
+are from a survey of the project's own 13 `.proto` files on 27 December 2026, without the ones copied from Google. The
+project's crates that the page names were all on https://segments.rs on 30 December 2026.
 
 ## Getting it done
 
@@ -354,8 +353,9 @@ string is UTF-8, so call `protobuf::utf8` on it.
    ```
 
 `decode` refuses a field that the schema lacks. `--unknown show` prints its number and value, and `--unknown omit`
-leaves it out. The version in the repository also takes the `.proto` file itself (`-s proto/shop/v1/till.proto -I
-proto`), and `--json`. Version 0.1.0, as published on 26 December 2026, has neither.
+leaves it out. The schema may also be the `.proto` file itself (`-s proto/shop/v1/till.proto -I proto`), and with
+`--json` the message is JSON instead of text. The first copy, published on 26 December 2026 and called 0.1.0 as well,
+has neither.
 
 #### Check your bytes against `protoc`
 
@@ -461,7 +461,7 @@ reached at, and it is no part of a package.
 Of the project's seven packages of its own, five had all three parts on 27 December 2026. `segments.rs.v1`, of the
 status service, had no API, and `rexec.v1` had no owner. The owner decided that day that all of them have the three
 parts, with `rs.qed` for the owner, and on 29 December that it is `re.qed`. So the status service's package is
-`re.qed.status.v1`. The public server takes the new names with its next release. `re.qed` is a domain name written
+`re.qed.status.v1`, and the public server has answered to it since 30 December 2026. `re.qed` is a domain name written
 backwards. Protobuf's style guide keeps that form for `java_package`, and starts a package with the project's name as a
 plain word.
 
